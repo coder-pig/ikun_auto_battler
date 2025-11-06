@@ -187,8 +187,15 @@ class Monster {
             duration: 800,
             onComplete: () => {
                 // 给予奖励
-                this.scene.gameState.gold += this.gold;
-                this.scene.gameState.exp += this.exp;
+                const state = this.scene.gameState;
+                state.gold += this.gold;
+                // 满级后不再累计经验
+                const maxLevel = GameConfig.economy.expPerLevel.length;
+                if (state.level < maxLevel) {
+                    state.exp += this.exp;
+                } else {
+                    state.exp = 0;
+                }
                 this.scene.uiSystem.updateUI();
                 
                 // 销毁对象

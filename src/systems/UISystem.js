@@ -19,6 +19,12 @@ class UISystem {
         const cost = GameConfig.economy.buyExpCost;
         const value = GameConfig.economy.buyExpValue;
         const state = this.scene.gameState;
+        // 满级保护：已达上限则不再消耗金币购买经验
+        const maxLevel = GameConfig.economy.expPerLevel.length;
+        if (state.level >= maxLevel) {
+            this.scene.shopSystem.showMessage('已满级！', 0xffd700);
+            return;
+        }
         if (state.gold < cost) {
             this.scene.shopSystem.showMessage('金币不足！', 0xff0000);
             return;
@@ -264,32 +270,44 @@ class UISystem {
         // 更新金币
         this.goldText.setText(state.gold.toString());
         
-        // 更新等级
-        this.levelText.setText(state.level.toString());
-        
-        // 更新经验条
-        const maxExp = GameConfig.economy.expPerLevel[state.level] || 200;
-        const expPercent = state.exp / maxExp;
-        this.expBar.width = 84 * expPercent;
-        this.expText.setText(`${state.exp}/${maxExp}`);
-        
-        // 检查升级
-		if (state.exp >= maxExp && state.level < GameConfig.economy.expPerLevel.length - 1) {
-			state.level++;
-			state.exp = 0;
-			// 升级时解锁上阵+1（不超过战斗区硬上限）
-			const hardCap = GameConfig.battleArea.maxHeroes;
-			if (typeof state.maxDeployed === 'number') {
-				if (state.maxDeployed < hardCap) {
-					state.maxDeployed++;
-					this.scene.shopSystem.showMessage(`上阵上限 +1（${state.maxDeployed}）`, 0x2ecc71);
-				}
-			} else {
-				// 兼容旧存档：若无字段则初始化为3
-				state.maxDeployed = 3;
-			}
-			this.showLevelUp();
-		}
+        // 等级/经验处理：支持多段升级并裁剪经验条比例，满级不再积累
+        const expTable = GameConfig.economy.expPerLevel;
+        const maxLevel = expTable.length; // 可达的最高等级
+
+        // 连续升级（处理一次获得大量经验的情况）
+        while (state.level < maxLevel) {
+            const need = expTable[state.level];
+            if (typeof need !== 'number') break;
+            if (state.exp < need) break;
+            state.exp -= need;
+            state.level++;
+            // 升级时解锁上阵+1（不超过战斗区硬上限）
+            const hardCap = GameConfig.battleArea.maxHeroes;
+            if (typeof state.maxDeployed === 'number') {
+                if (state.maxDeployed < hardCap) {
+                    state.maxDeployed++;
+                    this.scene.shopSystem.showMessage(`上阵上限 +1（${state.maxDeployed}）`, 0x2ecc71);
+                }
+            } else {
+                state.maxDeployed = 3; // 兼容旧存档
+            }
+            this.showLevelUp();
+        }
+
+        // 满级显示与经验裁剪
+        if (state.level >= maxLevel) {
+            state.level = maxLevel; // 锁定最高等级
+            state.exp = 0;          // 不再累计经验
+            this.levelText.setText(state.level.toString());
+            this.expBar.width = 84; // 满条
+            this.expText.setText('满级');
+        } else {
+            const maxExp = expTable[state.level] || 1;
+            const expPercent = Math.min(1, Math.max(0, state.exp / maxExp));
+            this.levelText.setText(state.level.toString());
+            this.expBar.width = 84 * expPercent;
+            this.expText.setText(`${Math.min(state.exp, maxExp)}/${maxExp}`);
+        }
         
 		// 更新战斗区人数：以“场上的英雄数”为准（无论所属数组），避免战后显示为0
 		const b = this.scene.battleBounds;

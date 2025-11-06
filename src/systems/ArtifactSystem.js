@@ -86,10 +86,14 @@ class ArtifactSystem {
         const cards = [];
         const cardWidth = 280;
         const cardHeight = 350;
-        const startX = centerX - cardWidth * 1.5 - 40;
+        // 居中布局：按卡片总宽度与间距计算起始中心点，支持任意数量的卡片
+        const gap = 40;
+        const n = options.length;
+        const totalWidth = n * cardWidth + (n - 1) * gap;
+        const startX = centerX - totalWidth / 2 + cardWidth / 2;
         
         options.forEach((artifact, index) => {
-            const x = startX + index * (cardWidth + 40);
+            const x = startX + index * (cardWidth + gap);
             const y = centerY;
             
             const card = this.createArtifactCard(artifact, x, y, cardWidth, cardHeight);
