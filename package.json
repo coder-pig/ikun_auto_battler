@@ -1,0 +1,21 @@
+{
+  "name": "auto-chess-game",
+  "version": "1.0.0",
+  "description": "基于 Phaser.js 开发的自走棋小游戏",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 8080",
+    "dev": "npx http-server -p 8080 -o"
+  },
+  "keywords": [
+    "phaser",
+    "game",
+    "auto-chess"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
+

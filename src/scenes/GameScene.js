@@ -1,0 +1,386 @@
+/**
+ * 游戏主场景
+ * 管理整个游戏的运行逻辑
+ */
+class GameScene extends Phaser.Scene {
+    /**
+     * 构造函数 - 创建游戏场景
+     */
+    constructor() {
+        super({ key: 'GameScene' });
+    }
+    
+    /**
+     * 创建游戏场景
+     */
+    create() {
+        // 游戏状态
+        this.gameState = {
+            round: 1,
+            gold: GameConfig.economy.startGold,
+            exp: 0,
+            level: 1,
+			// 当前可上阵数量上限（随等级解锁，从3开始）
+			maxDeployed: 3,
+            phase: 'prep', // 'prep' 或 'battle'
+            isGameOver: false,
+            // 连胜连败记录
+            winStreak: 0,   // 连胜场数
+            loseStreak: 0,  // 连败场数
+            totalWins: 0,   // 总胜场
+            totalLoses: 0   // 总败场
+        };
+        
+        // 英雄和怪物数组
+        this.battleHeroes = []; // 战斗区的英雄
+        this.prepHeroes = []; // 备战区的英雄
+        this.monsters = []; // 怪物
+        
+        // 格子数组
+        this.prepCells = [];
+        
+        // 战斗区域（不再是格子）
+        this.battleArea = null;
+        
+        // 创建场景
+        this.createBackground();
+        this.createGrids();
+        
+        // 初始化系统（先商店，后UI，避免UI初始化时访问shopSystem为undefined）
+        this.shopSystem = new ShopSystem(this);
+        this.uiSystem = new UISystem(this);
+        this.dragSystem = new DragSystem(this);
+        this.battleSystem = new BattleSystem(this);
+        this.mergeSystem = new MergeSystem(this);
+        this.artifactSystem = new ArtifactSystem(this);
+        this.skillSystem = new SkillSystem(this);
+        
+        // 初始更新UI
+        this.uiSystem.updateUI();
+        
+        // 显示准备阶段
+        this.uiSystem.showPhase('prep');
+
+        // 显示怪物生成位置预览（准备阶段）
+        this.showMonsterPreview();
+    }
+    
+    /**
+     * 创建背景
+     */
+    createBackground() {
+        // 渐变背景效果
+        const bg = this.add.graphics();
+        bg.fillGradientStyle(0x2c3e50, 0x2c3e50, 0x34495e, 0x34495e, 1);
+        bg.fillRect(0, 0, GameConfig.width, GameConfig.height);
+    }
+    
+    /**
+     * 创建网格系统
+     */
+    createGrids() {
+        // 创建战斗区
+        const battleConfig = GameConfig.battleArea;
+        // 水平居中，纵向使用原始配置
+        const centeredX = (GameConfig.width - battleConfig.width) / 2;
+        
+        // 创建战斗区背景（大区域）
+        this.battleArea = this.add.rectangle(
+            centeredX + battleConfig.width / 2,
+            battleConfig.y + battleConfig.height / 2,
+            battleConfig.width,
+            battleConfig.height,
+            0x34495e,
+            0.5
+        );
+        this.battleArea.setStrokeStyle(3, 0x7f8c8d);
+        this.battleArea.setDepth(-1); // 放在最底层
+        // 允许战斗区作为拖拽放置目标
+        this.battleArea.setInteractive();
+        this.battleArea.input.dropZone = true;
+        this.battleArea.isBattleArea = true;
+        
+        // 战斗区高亮边框（仅描边，无填充）
+        const framePad = 6;
+        this.battleAreaFrame = this.add.rectangle(
+            centeredX + battleConfig.width / 2,
+            battleConfig.y + battleConfig.height / 2,
+            battleConfig.width + framePad * 2,
+            battleConfig.height + framePad * 2
+        );
+        this.battleAreaFrame.setStrokeStyle(4, 0xf1c40f);
+        this.battleAreaFrame.setFillStyle(0x000000, 0);
+        // 固定透明度，不做呼吸动画，避免“弹弹”效果干扰交互
+        this.battleAreaFrame.setAlpha(0.6);
+        
+        // 保存战斗区边界信息
+        this.battleBounds = {
+            left: centeredX,
+            right: centeredX + battleConfig.width,
+            top: battleConfig.y,
+            bottom: battleConfig.y + battleConfig.height,
+            centerX: centeredX + battleConfig.width / 2,
+            centerY: battleConfig.y + battleConfig.height / 2
+        };
+        
+        // 不显示“备战区”标签
+        
+        // 创建备战区格子
+        const prepConfig = GameConfig.prepArea;
+        for (let row = 0; row < prepConfig.rows; row++) {
+            for (let col = 0; col < prepConfig.cols; col++) {
+                const x = prepConfig.startX + col * (prepConfig.cellSize + prepConfig.gap);
+                const y = prepConfig.startY + row * (prepConfig.cellSize + prepConfig.gap);
+                
+                const cell = new GridCell(
+                    this,
+                    x + prepConfig.cellSize / 2,
+                    y + prepConfig.cellSize / 2,
+                    prepConfig.cellSize,
+                    row,
+                    col,
+                    'prep'
+                );
+                
+                this.prepCells.push(cell);
+            }
+        }
+    }
+
+    /**
+     * 显示怪物生成位置预览（仅准备阶段）
+     */
+    showMonsterPreview() {
+        // 仅在准备阶段显示
+        if (this.gameState.phase !== 'prep') return;
+        
+        // 清理旧标记
+        this.clearMonsterPreview();
+        this.monsterPreviewMarkers = [];
+        
+        // 计算当回合怪物数量（与 BattleSystem 保持一致）
+        const baseCount = this.battleSystem ? this.battleSystem.config.monsterCount : GameConfig.battle.monsterCount;
+        const monsterCount = Math.min(
+            baseCount + Math.floor(this.gameState.round / 3),
+            GameConfig.battleArea.maxHeroes
+        );
+        
+        const bounds = this.battleBounds;
+        
+        for (let i = 0; i < monsterCount; i++) {
+            const x = bounds.right - 100 - Math.random() * 100;
+            const y = bounds.top + 50 + Math.random() * (bounds.bottom - bounds.top - 100);
+            
+            // 预览标记：半透明圆点 + 描边
+            const marker = this.add.circle(x, y, 10, 0xe74c3c, 0.35);
+            marker.setStrokeStyle(2, 0xe74c3c, 0.9);
+            marker.setDepth(10);
+            
+            // 轻微闪烁以提示
+            this.tweens.add({
+                targets: marker,
+                alpha: 0.2,
+                duration: 600,
+                yoyo: true,
+                repeat: -1
+            });
+            
+            this.monsterPreviewMarkers.push(marker);
+        }
+    }
+    
+    /**
+     * 清除怪物生成位置预览
+     */
+    clearMonsterPreview() {
+        if (!this.monsterPreviewMarkers) return;
+        this.monsterPreviewMarkers.forEach(m => m.destroy && m.destroy());
+        this.monsterPreviewMarkers = [];
+    }
+    
+    
+    
+    /**
+     * 更新循环
+     * @param {number} time - 当前时间
+     * @param {number} delta - 时间增量
+     */
+    update(time, delta) {
+        // 如果在战斗阶段，更新战斗系统和技能系统
+        if (this.gameState.phase === 'battle') {
+            this.battleSystem.update(time, delta);
+            this.skillSystem.update(time);
+        }
+    }
+    
+    /**
+     * 开始新回合
+     * 说明：保留战斗结束时的实际站位。位于战斗区的英雄继续留在战斗区，
+     * 位于备战格子的英雄留在备战区，仅重置战斗态并结算收入。
+     */
+    startNewRound() {
+        this.gameState.round++;
+        this.gameState.phase = 'prep';
+        
+        // 计算回合收入（基础收入 + 利息 + 连胜/连败奖励）
+        const income = this.calculateRoundIncome();
+        this.gameState.gold += income.total;
+        
+        // 重置所有存活英雄的战斗状态但保留血量（不改变他们当前所在区域）
+        const allHeroes = [...this.prepHeroes, ...this.battleHeroes];
+        const uniq = Array.from(new Set(allHeroes));
+        uniq.forEach(hero => { if (hero && hero.isAlive) hero.resetKeepHp(); });
+        
+        // 刷新商店
+        this.shopSystem.refreshShop();
+        
+        // 启用UI
+        this.shopSystem.enable();
+        this.uiSystem.enableBattleButton();
+        this.uiSystem.updateUI();
+        this.uiSystem.showPhase('prep');
+
+        // 新回合的怪物位置预览
+        this.showMonsterPreview();
+    }
+    
+    /**
+     * 计算回合收入
+     * @returns {Object} 收入详情 {base, interest, streak, total}
+     */
+    calculateRoundIncome() {
+        const eco = GameConfig.economy;
+        const state = this.gameState;
+        
+        // 基础收入
+        const baseIncome = eco.roundIncome;
+        
+        // 利息计算：每10金获得1金利息，上限5金
+        const interest = Math.min(
+            Math.floor(state.gold / eco.interestRate),
+            eco.maxInterest
+        );
+        
+        // 连胜/连败奖励
+        let streakBonus = 0;
+        const activeStreak = Math.max(state.winStreak, state.loseStreak);
+        if (activeStreak >= eco.streakBonusStart) {
+            streakBonus = Math.min(
+                (activeStreak - eco.streakBonusStart + 1) * eco.streakBonusPerRound,
+                eco.maxStreakBonus
+            );
+        }
+        
+        const total = baseIncome + interest + streakBonus;
+        
+        // 显示收入详情
+        this.showIncomeDetails({ baseIncome, interest, streakBonus, total });
+        
+        return { base: baseIncome, interest, streak: streakBonus, total };
+    }
+    
+    /**
+     * 显示收入详情
+     * @param {Object} income - 收入详情
+     */
+    showIncomeDetails(income) {
+        const { baseIncome, interest, streakBonus, total } = income;
+        
+        let message = `💰 回合收入: ${total}金\n`;
+        message += `  基础: ${baseIncome}金\n`;
+        if (interest > 0) {
+            message += `  利息: ${interest}金\n`;
+        }
+        if (streakBonus > 0) {
+            const streakType = this.gameState.winStreak > 0 ? '连胜' : '连败';
+            const streakCount = Math.max(this.gameState.winStreak, this.gameState.loseStreak);
+            message += `  ${streakType}奖励(${streakCount}连): ${streakBonus}金\n`;
+        }
+        
+        const text = this.add.text(640, 200, message, {
+            fontSize: '18px',
+            fill: '#ffd700',
+            fontFamily: 'Microsoft YaHei',
+            fontStyle: 'bold',
+            stroke: '#000000',
+            strokeThickness: 4,
+            align: 'left'
+        });
+        text.setOrigin(0.5);
+        
+        this.tweens.add({
+            targets: text,
+            y: text.y - 50,
+            alpha: 0,
+            duration: 2000,
+            onComplete: () => text.destroy()
+        });
+    }
+    
+    /**
+     * 游戏结束
+     * @param {boolean} win - 是否胜利
+     */
+    gameOver(win) {
+        this.gameState.isGameOver = true;
+        
+        const message = win ? '🎉 胜利！' : '💀 失败...';
+        const color = win ? '#2ecc71' : '#e74c3c';
+        
+        // 显示游戏结束文字
+        const gameOverText = this.add.text(640, 360, message, {
+            fontSize: '64px',
+            fill: color,
+            fontFamily: 'Microsoft YaHei',
+            fontStyle: 'bold',
+            stroke: '#000000',
+            strokeThickness: 8
+        });
+        gameOverText.setOrigin(0.5);
+        gameOverText.setAlpha(0);
+        
+        this.tweens.add({
+            targets: gameOverText,
+            alpha: 1,
+            scaleX: 1.2,
+            scaleY: 1.2,
+            duration: 1000,
+            ease: 'Bounce.easeOut'
+        });
+        
+        // 显示重新开始按钮
+        this.time.delayedCall(2000, () => {
+            this.createRestartButton();
+        });
+    }
+    
+    /**
+     * 创建重新开始按钮
+     */
+    createRestartButton() {
+        const button = this.add.rectangle(640, 450, 200, 60, 0x3498db);
+        button.setStrokeStyle(3, 0xffffff);
+        button.setInteractive({ useHandCursor: true });
+        
+        const buttonText = this.add.text(640, 450, '🔄 重新开始', {
+            fontSize: '24px',
+            fill: '#ffffff',
+            fontFamily: 'Microsoft YaHei',
+            fontStyle: 'bold'
+        });
+        buttonText.setOrigin(0.5);
+        
+        button.on('pointerdown', () => {
+            this.scene.restart();
+        });
+        
+        button.on('pointerover', () => {
+            button.setFillStyle(0x2980b9);
+        });
+        
+        button.on('pointerout', () => {
+            button.setFillStyle(0x3498db);
+        });
+    }
+}
+

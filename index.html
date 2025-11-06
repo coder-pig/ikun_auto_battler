@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自走棋小游戏</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+        }
+        #game-container {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container"></div>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+    <script src="src/config.js"></script>
+    <script src="src/models/Hero.js"></script>
+    <script src="src/models/Monster.js"></script>
+    <script src="src/models/GridCell.js"></script>
+    <script src="src/systems/BattleSystem.js"></script>
+    <script src="src/systems/ShopSystem.js"></script>
+    <script src="src/systems/DragSystem.js"></script>
+    <script src="src/systems/UISystem.js"></script>
+    <script src="src/systems/MergeSystem.js"></script>
+    <script src="src/systems/ArtifactSystem.js"></script>
+    <script src="src/systems/SkillSystem.js"></script>
+    <script src="src/scenes/GameScene.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
+

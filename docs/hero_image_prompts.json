@@ -1,0 +1,442 @@
+{
+  "prompt_config": {
+    "base_style": "三国题材,Q版卡通风格,游戏角色立绘,全身像,正面视角,干净背景,高清画质,细节丰富 | Three Kingdoms theme, Q-version cartoon style, game character illustration, full body, front view, clean background, high quality, rich details",
+    "quality_tags": "masterpiece, best quality, highly detailed, 8k | 杰作,最佳质量,高度细节,8k分辨率",
+    "recommended_size": {
+      "generation": "1024x1024 (推荐) 或 512x512 | 1024x1024 (recommended) or 512x512",
+      "game_usage": {
+        "battle_scene": "128x128 (战斗场景英雄 | battle scene heroes)",
+        "shop_card": "256x256 (商店卡牌 | shop cards)",
+        "detail_view": "512x512 (英雄详情大图 | hero detail view)",
+        "icon": "64x64 (小图标/头像 | small icons/avatars)"
+      },
+      "aspect_ratio": "正方形1:1 (最佳) 或 竖版3:4 | Square 1:1 (best) or Portrait 3:4"
+    }
+  },
+  "heroes": {
+    "tanks": [
+      {
+        "name": "张飞",
+        "rarity": "白色",
+        "cost": 1,
+        "role": "坦克",
+        "prompt_cn": "张飞,虎背熊腰的壮汉,浓密的络腮胡,手持丈八蛇矛,身穿黑色重甲,肌肉发达,威猛霸气,战斗姿态,Q版可爱风格,三国武将",
+        "prompt_en": "Zhang Fei, burly strong man, thick beard, holding Zhangba Snake Spear, wearing black heavy armor, muscular, mighty and domineering, battle stance, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "牛金",
+        "rarity": "白色",
+        "cost": 1,
+        "role": "坦克",
+        "prompt_cn": "牛金,魏国武将,手持大盾和长刀,身穿银色铠甲,防御姿态,稳重气质,Q版可爱风格,三国武将",
+        "prompt_en": "Niu Jin, Wei Kingdom warrior, holding large shield and long sword, wearing silver armor, defensive posture, steady temperament, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "许褚",
+        "rarity": "绿色",
+        "cost": 2,
+        "role": "坦克",
+        "prompt_cn": "许褚,虎痴,赤膊上身露出肌肉,手持大刀,虎纹护腕,魏国战士,力量感十足,狂野气场,Q版可爱风格,三国武将",
+        "prompt_en": "Xu Chu, Tiger Fool, bare-chested showing muscles, holding large blade, tiger-pattern wristbands, Wei Kingdom warrior, full of power, wild aura, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "典韦",
+        "rarity": "绿色",
+        "cost": 2,
+        "role": "坦克",
+        "prompt_cn": "典韦,古之恶来,双手持双戟,魁梧身材,身穿破损铠甲,肌肉暴起,战斗姿态,狂暴气场,Q版可爱风格,三国武将",
+        "prompt_en": "Dian Wei, Ancient Evil, dual-wielding halberds, burly physique, wearing damaged armor, bulging muscles, combat stance, berserk aura, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "关羽",
+        "rarity": "蓝色",
+        "cost": 3,
+        "role": "坦克",
+        "prompt_cn": "关羽,关云长,红脸长髯,手持青龙偃月刀,身穿绿色战袍,威风凛凛,忠义之气,Q版可爱风格,三国武将",
+        "prompt_en": "Guan Yu, red face with long beard, holding Green Dragon Crescent Blade, wearing green robe, majestic and awe-inspiring, loyal aura, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "夏侯惇",
+        "rarity": "蓝色",
+        "cost": 3,
+        "role": "坦克",
+        "prompt_cn": "夏侯惇,独眼武将,眼罩遮住左眼,手持长枪,身穿魏国铠甲,战损风格,霸气十足,刚毅气质,Q版可爱风格,三国武将",
+        "prompt_en": "Xiahou Dun, one-eyed warrior, eyepatch covering left eye, holding long spear, wearing Wei Kingdom armor, battle-damaged style, domineering, resolute temperament, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "赵云",
+        "rarity": "紫色",
+        "cost": 4,
+        "role": "坦克",
+        "prompt_cn": "赵云,常山赵子龙,英俊潇洒,手持龙胆亮银枪,身穿银白色铠甲,飘逸的白色披风,英勇姿态,Q版可爱风格,三国武将",
+        "prompt_en": "Zhao Yun, handsome and elegant, holding Dragon Courage Silver Spear, wearing silver-white armor, flowing white cape, heroic posture, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "吕布",
+        "rarity": "紫色",
+        "cost": 4,
+        "role": "坦克",
+        "prompt_cn": "吕布,三国第一猛将,手持方天画戟,头戴金色凤翅盔,身穿华丽战甲,霸气侧漏,无双气势,Q版可爱风格,三国武将",
+        "prompt_en": "Lu Bu, strongest warrior of Three Kingdoms, holding Heavenly Halberd, wearing golden phoenix-wing helmet, gorgeous armor, overwhelming dominance, peerless aura, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "关羽(神威)",
+        "rarity": "橙色",
+        "cost": 5,
+        "role": "坦克",
+        "prompt_cn": "关羽神威形态,红脸长髯,神光环绕,手持青龙偃月刀发光,身穿金边绿色战袍,背后武圣光环,传说级气场,Q版可爱风格,三国武将",
+        "prompt_en": "Guan Yu Divine Form, red face with long beard, divine aura surrounding, glowing Green Dragon Crescent Blade, wearing gold-trimmed green robe, Martial Saint halo behind, legendary presence, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      }
+    ],
+    "melee": [
+      {
+        "name": "周泰",
+        "rarity": "白色",
+        "cost": 1,
+        "role": "近战",
+        "prompt_cn": "周泰,吴国猛将,身上多处伤疤,手持双刀,身穿蓝色战甲,不屈战士,坚韧气质,Q版可爱风格,三国武将",
+        "prompt_en": "Zhou Tai, Wu Kingdom fierce warrior, multiple scars on body, dual-wielding swords, wearing blue armor, unyielding fighter, tenacious temperament, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "魏延",
+        "rarity": "白色",
+        "cost": 1,
+        "role": "近战",
+        "prompt_cn": "魏延,蜀国猛将,手持大刀,身穿深色铠甲,额头有反骨特征,狂野气息,凶猛气场,Q版可爱风格,三国武将",
+        "prompt_en": "Wei Yan, Shu Kingdom fierce warrior, holding large blade, wearing dark armor, rebellious forehead feature, wild aura, ferocious presence, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "夏侯渊",
+        "rarity": "绿色",
+        "cost": 2,
+        "role": "近战",
+        "prompt_cn": "夏侯渊,魏国名将,敏捷的身姿,手持长刀,身穿轻型铠甲,速度感的动作姿态,迅捷气场,Q版可爱风格,三国武将",
+        "prompt_en": "Xiahou Yuan, Wei Kingdom famous general, agile figure, holding long sword, wearing light armor, speed-sense action pose, swift aura, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "太史慈",
+        "rarity": "绿色",
+        "cost": 2,
+        "role": "近战",
+        "prompt_cn": "太史慈,吴国勇将,英武的外表,手持长枪和弓箭,身穿青色战甲,正义凛然,双武器战士,Q版可爱风格,三国武将",
+        "prompt_en": "Taishi Ci, Wu Kingdom brave warrior, heroic appearance, holding long spear and bow, wearing cyan armor, righteous and stern, dual-weapon fighter, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "甘宁",
+        "rarity": "蓝色",
+        "cost": 3,
+        "role": "近战",
+        "prompt_cn": "甘宁,锦帆贼,手持双刀,身穿华丽战甲带铃铛装饰,海盗风格,吴国猛将,桀骜不驯气质,Q版可爱风格,三国武将",
+        "prompt_en": "Gan Ning, Brocade Sail Bandit, dual-wielding swords, wearing gorgeous armor with bell decorations, pirate style, Wu Kingdom fierce warrior, unruly temperament, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "马超",
+        "rarity": "蓝色",
+        "cost": 3,
+        "role": "近战",
+        "prompt_cn": "马超,锦马超,英俊少年将军,手持长枪,身穿银色铠甲配白色披风,西凉骑兵风格,飒爽英姿,Q版可爱风格,三国武将",
+        "prompt_en": "Ma Chao, Splendid Ma Chao, handsome young general, holding long spear, wearing silver armor with white cape, Xiliang cavalry style, dashing and heroic, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "关羽(武圣)",
+        "rarity": "紫色",
+        "cost": 4,
+        "role": "近战",
+        "prompt_cn": "关羽武圣形态,红脸长髯,手持青龙偃月刀,身穿绿色战袍,周身武圣之气,威严神圣,紫色光芒,Q版可爱风格,三国武将",
+        "prompt_en": "Guan Yu Martial Saint Form, red face with long beard, holding Green Dragon Crescent Blade, wearing green robe, martial saint aura surrounding, majestic and sacred, purple glow, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "张辽",
+        "rarity": "紫色",
+        "cost": 4,
+        "role": "近战",
+        "prompt_cn": "张辽,魏国五子良将之首,手持长刀,身穿黑色战甲,突袭姿态,威猛霸气,锐利气场,Q版可爱风格,三国武将",
+        "prompt_en": "Zhang Liao, leader of Wei's Five Elite Generals, holding long blade, wearing black armor, assault posture, mighty and domineering, sharp aura, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "吕布(战神)",
+        "rarity": "橙色",
+        "cost": 5,
+        "role": "近战",
+        "prompt_cn": "吕布战神形态,手持方天画戟发光,头戴金色凤翅盔,身穿华丽金色战甲,背后战神虚影,无敌气场,橙色神光,Q版可爱风格,三国武将",
+        "prompt_en": "Lu Bu War God Form, holding glowing Heavenly Halberd, wearing golden phoenix-wing helmet, gorgeous golden armor, war god phantom behind, invincible aura, orange divine light, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      }
+    ],
+    "archer": [
+      {
+        "name": "黄忠",
+        "rarity": "白色",
+        "cost": 1,
+        "role": "射手",
+        "prompt_cn": "黄忠,老将军,花白胡须,手持长弓,身穿轻甲,老当益壮,蜀国射手,神射手气质,Q版可爱风格,三国武将",
+        "prompt_en": "Huang Zhong, old general, grey beard, holding longbow, wearing light armor, vigorous despite age, Shu Kingdom archer, master archer temperament, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "廖化",
+        "rarity": "白色",
+        "cost": 1,
+        "role": "射手",
+        "prompt_cn": "廖化,蜀国老将,手持弓箭,身穿简朴战甲,经验丰富的老兵,沉稳气质,Q版可爱风格,三国武将",
+        "prompt_en": "Liao Hua, Shu Kingdom veteran, holding bow and arrow, wearing simple armor, experienced old soldier, steady temperament, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "太史慈(射手)",
+        "rarity": "绿色",
+        "cost": 2,
+        "role": "射手",
+        "prompt_cn": "太史慈,吴国神射手,手持强弓,身穿青色轻甲,箭袋背在身后,英武姿态,专注气场,Q版可爱风格,三国武将",
+        "prompt_en": "Taishi Ci, Wu Kingdom divine archer, holding strong bow, wearing cyan light armor, quiver on back, heroic posture, focused aura, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "张郃",
+        "rarity": "绿色",
+        "cost": 2,
+        "role": "射手",
+        "prompt_cn": "张郃,魏国名将,手持弓箭,身穿紫色战甲,灵活的身姿,战术大师风范,Q版可爱风格,三国武将",
+        "prompt_en": "Zhang He, Wei Kingdom famous general, holding bow and arrow, wearing purple armor, flexible figure, tactical master demeanor, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "黄忠(老当益壮)",
+        "rarity": "蓝色",
+        "cost": 3,
+        "role": "射手",
+        "prompt_cn": "黄忠强化形态,花白胡须,手持烈弓发光,身穿精良战甲,神射手气场,蓝色能量光芒,Q版可爱风格,三国武将",
+        "prompt_en": "Huang Zhong Enhanced Form, grey beard, holding glowing fierce bow, wearing fine armor, divine archer aura, blue energy glow, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "孙尚香",
+        "rarity": "蓝色",
+        "cost": 3,
+        "role": "射手",
+        "prompt_cn": "孙尚香,吴国公主,英姿飒爽的女将,手持弓箭,身穿红色战甲裙装,美丽而威武,巾帼英雄,Q版可爱风格,三国武将",
+        "prompt_en": "Sun Shangxiang, Wu Kingdom princess, dashing female warrior, holding bow and arrow, wearing red armor dress, beautiful yet mighty, heroine, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "吕蒙",
+        "rarity": "紫色",
+        "cost": 4,
+        "role": "射手",
+        "prompt_cn": "吕蒙,吴下阿蒙,手持强弓,身穿白色战甲,儒将风范,智勇双全的气质,紫色光芒,Q版可爱风格,三国武将",
+        "prompt_en": "Lu Meng, holding strong bow, wearing white armor, scholarly general demeanor, wise and brave temperament, purple glow, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "陆逊",
+        "rarity": "紫色",
+        "cost": 4,
+        "role": "射手",
+        "prompt_cn": "陆逊,吴国大都督,年轻儒将,手持弓箭和火把,身穿白色儒袍战甲,智谋深沉,火攻专家,Q版可爱风格,三国武将",
+        "prompt_en": "Lu Xun, Wu Kingdom Grand Commander, young scholarly general, holding bow and torch, wearing white scholarly robe armor, deep strategist, fire attack expert, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "诸葛亮(羽扇纶巾)",
+        "rarity": "橙色",
+        "cost": 5,
+        "role": "射手",
+        "prompt_cn": "诸葛亮神弩形态,手持羽扇和诸葛连弩,身穿白色道袍,头戴纶巾,仙风道骨,橙色神光环绕,传说级智者,Q版可爱风格,三国武将",
+        "prompt_en": "Zhuge Liang Divine Crossbow Form, holding feather fan and Zhuge repeating crossbow, wearing white Taoist robe, scholarly headband, immortal sage aura, orange divine light surrounding, legendary strategist, Q-version cute style, Three Kingdoms warrior",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      }
+    ],
+    "mage": [
+      {
+        "name": "左慈",
+        "rarity": "白色",
+        "cost": 1,
+        "role": "法师",
+        "prompt_cn": "左慈,道士装扮,手持拂尘,身穿灰色道袍,仙风道骨,妖术师,神秘气场,Q版可爱风格,三国人物",
+        "prompt_en": "Zuo Ci, Taoist attire, holding whisk, wearing grey Taoist robe, immortal sage aura, sorcerer, mysterious presence, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "于吉",
+        "rarity": "白色",
+        "cost": 1,
+        "role": "法师",
+        "prompt_cn": "于吉,老道士,手持木杖,身穿破旧道袍,妖术气息,蛊惑之力,诡异气场,Q版可爱风格,三国人物",
+        "prompt_en": "Yu Ji, old Taoist, holding wooden staff, wearing worn Taoist robe, sorcery aura, bewitching power, eerie presence, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "貂蝉",
+        "rarity": "绿色",
+        "cost": 2,
+        "role": "法师",
+        "prompt_cn": "貂蝉,古代四大美女,手持丝绸扇,身穿华丽宫装,美丽动人,魅惑气质,粉色能量光芒,Q版可爱风格,三国人物",
+        "prompt_en": "Diao Chan, one of Four Beauties, holding silk fan, wearing gorgeous palace dress, beautiful and charming, enchanting temperament, pink energy glow, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "蔡文姬",
+        "rarity": "绿色",
+        "cost": 2,
+        "role": "法师",
+        "prompt_cn": "蔡文姬,才女,手抱古琴,身穿淡雅长裙,音乐魔法,绿色音符环绕,温柔气质,Q版可爱风格,三国人物",
+        "prompt_en": "Cai Wenji, talented lady, holding ancient zither, wearing elegant long dress, music magic, green musical notes surrounding, gentle temperament, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "诸葛亮",
+        "rarity": "蓝色",
+        "cost": 3,
+        "role": "法师",
+        "prompt_cn": "诸葛亮,手持羽扇,身穿白色八卦袍,头戴纶巾,智者风范,火焰魔法环绕,蓝色光芒,Q版可爱风格,三国人物",
+        "prompt_en": "Zhuge Liang, holding feather fan, wearing white Eight Trigrams robe, scholarly headband, wise demeanor, flame magic surrounding, blue glow, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "司马懿",
+        "rarity": "蓝色",
+        "cost": 3,
+        "role": "法师",
+        "prompt_cn": "司马懿,手持羽扇,身穿黑色道袍,阴谋家气质,暗影魔法,蓝色暗光,深沉气场,Q版可爱风格,三国人物",
+        "prompt_en": "Sima Yi, holding feather fan, wearing black Taoist robe, conspirator temperament, shadow magic, blue dark glow, profound aura, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "庞统",
+        "rarity": "紫色",
+        "cost": 4,
+        "role": "法师",
+        "prompt_cn": "庞统,凤雏先生,手持羽扇,身穿褐色道袍,连环计气场,紫色锁链魔法,智慧气质,Q版可爱风格,三国人物",
+        "prompt_en": "Pang Tong, Young Phoenix, holding feather fan, wearing brown Taoist robe, chain stratagem aura, purple chain magic, wise temperament, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "郭嘉",
+        "rarity": "紫色",
+        "cost": 4,
+        "role": "法师",
+        "prompt_cn": "郭嘉,鬼才军师,手持羽扇,身穿青色儒袍,病弱但睿智的气质,天妒英才,紫色雷电魔法,Q版可爱风格,三国人物",
+        "prompt_en": "Guo Jia, Ghost Genius strategist, holding feather fan, wearing cyan scholarly robe, frail yet wise temperament, heaven's jealousy, purple lightning magic, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "诸葛亮(七星灯)",
+        "rarity": "橙色",
+        "cost": 5,
+        "role": "法师",
+        "prompt_cn": "诸葛亮七星灯形态,手持羽扇,身穿金边白色八卦袍,周围七盏星灯环绕,八卦阵法展开,橙色神光,传说级法师,Q版可爱风格,三国人物",
+        "prompt_en": "Zhuge Liang Seven Star Lamp Form, holding feather fan, wearing gold-trimmed white Eight Trigrams robe, seven star lamps surrounding, Eight Trigrams formation deployed, orange divine light, legendary mage, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      }
+    ],
+    "healer": [
+      {
+        "name": "华佗",
+        "rarity": "白色",
+        "cost": 1,
+        "role": "牧师",
+        "prompt_cn": "华佗,神医,手持药箱和银针,身穿白色医袍,医者仁心,绿色治疗光芒,慈祥气质,Q版可爱风格,三国人物",
+        "prompt_en": "Hua Tuo, divine physician, holding medicine box and silver needles, wearing white medical robe, benevolent healer, green healing glow, kind temperament, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "吉平",
+        "rarity": "白色",
+        "cost": 1,
+        "role": "牧师",
+        "prompt_cn": "吉平,医师,手持药瓶,身穿简朴医袍,草药师风格,绿色药剂光芒,温和气质,Q版可爱风格,三国人物",
+        "prompt_en": "Ji Ping, physician, holding medicine bottle, wearing simple medical robe, herbalist style, green potion glow, gentle temperament, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "甄姬",
+        "rarity": "绿色",
+        "cost": 2,
+        "role": "牧师",
+        "prompt_cn": "甄姬,洛神,手持莲花,身穿淡蓝色宫装,美丽优雅,仙气飘飘,水系治疗魔法,Q版可爱风格,三国人物",
+        "prompt_en": "Zhen Ji, Luo River Goddess, holding lotus flower, wearing light blue palace dress, beautiful and elegant, ethereal aura, water healing magic, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "大乔",
+        "rarity": "绿色",
+        "cost": 2,
+        "role": "牧师",
+        "prompt_cn": "大乔,江东美女,手持花篮,身穿粉色宫装,温柔贤淑,国色天香,粉色花瓣环绕,Q版可爱风格,三国人物",
+        "prompt_en": "Da Qiao, Jiangdong beauty, holding flower basket, wearing pink palace dress, gentle and virtuous, stunning beauty, pink petals surrounding, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "小乔",
+        "rarity": "蓝色",
+        "cost": 3,
+        "role": "牧师",
+        "prompt_cn": "小乔,江东美女,手持花扇,身穿青色宫装,活泼可爱,天香国色,蓝色光芒,复活魔法,Q版可爱风格,三国人物",
+        "prompt_en": "Xiao Qiao, Jiangdong beauty, holding flower fan, wearing cyan palace dress, lively and cute, stunning beauty, blue glow, resurrection magic, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "孙尚香(牧师)",
+        "rarity": "蓝色",
+        "cost": 3,
+        "role": "牧师",
+        "prompt_cn": "孙尚香治疗形态,手持医疗包和短剑,身穿红色战甲裙装,英姿飒爽,战地医疗兵,蓝色治疗光,Q版可爱风格,三国人物",
+        "prompt_en": "Sun Shangxiang Healer Form, holding medical kit and short sword, wearing red armor dress, dashing, battlefield medic, blue healing light, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "貂蝉(倾国)",
+        "rarity": "紫色",
+        "cost": 4,
+        "role": "牧师",
+        "prompt_cn": "貂蝉倾国形态,手持月扇,身穿华丽紫色宫装,绝世美貌,闭月羞花,紫色护盾光芒,群体治疗,Q版可爱风格,三国人物",
+        "prompt_en": "Diao Chan Devastating Beauty Form, holding moon fan, wearing gorgeous purple palace dress, peerless beauty, eclipse moon beauty, purple shield glow, group healing, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "蔡文姬(归汉)",
+        "rarity": "紫色",
+        "cost": 4,
+        "role": "牧师",
+        "prompt_cn": "蔡文姬归汉形态,手抱古琴,身穿紫色汉服,胡笳十八拍,紫色音波治疗,坚强气质,Q版可爱风格,三国人物",
+        "prompt_en": "Cai Wenji Return to Han Form, holding ancient zither, wearing purple Han clothing, Eighteen Songs of Nomad Flute, purple sound wave healing, strong temperament, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      },
+      {
+        "name": "华佗(神医)",
+        "rarity": "橙色",
+        "cost": 5,
+        "role": "牧师",
+        "prompt_cn": "华佗神医形态,手持金色医书和银针,身穿金边白色医袍,神圣医者光环,橙色治疗神光,回天术,传说级医师,Q版可爱风格,三国人物",
+        "prompt_en": "Hua Tuo Divine Physician Form, holding golden medical book and silver needles, wearing gold-trimmed white medical robe, sacred healer halo, orange healing divine light, resurrection technique, legendary physician, Q-version cute style, Three Kingdoms character",
+        "negative_prompt": "realistic, photo, blurry, low quality, deformed | 写实,照片,模糊,低质量,变形"
+      }
+    ]
+  },
+  "usage_instructions": {
+    "cn": "使用说明:\n1. 每个英雄的prompt_cn是中文提示词,prompt_en是英文提示词\n2. 可以将base_style和quality_tags添加到每个英雄的prompt前面以获得更好的效果\n3. negative_prompt用于排除不想要的元素\n4. 建议使用Stable Diffusion、Midjourney或DALL-E等AI绘图工具\n5. 可以根据实际生成效果调整prompt中的关键词",
+    "en": "Usage Instructions:\n1. Each hero has prompt_cn (Chinese prompt) and prompt_en (English prompt)\n2. Add base_style and quality_tags before each hero's prompt for better results\n3. negative_prompt is used to exclude unwanted elements\n4. Recommended AI tools: Stable Diffusion, Midjourney, or DALL-E\n5. Adjust keywords in prompts based on actual generation results"
+  },
+  "generation_tips": {
+    "cn": "生成技巧:\n- 橙色(传说)英雄建议增加'神光环绕'、'传说气场'等关键词\n- 紫色(史诗)英雄建议增加'紫色光芒'、'史诗气场'等关键词\n- 蓝色(稀有)英雄建议增加'蓝色光芒'、'精良装备'等关键词\n- 绿色(优秀)英雄建议增加'绿色光芒'等关键词\n- 白色(普通)英雄保持简洁风格即可\n- 所有英雄统一使用Q版卡通风格以保持游戏美术风格一致性",
+    "en": "Generation Tips:\n- Orange (Legendary) heroes: add 'divine aura', 'legendary presence'\n- Purple (Epic) heroes: add 'purple glow', 'epic aura'\n- Blue (Rare) heroes: add 'blue glow', 'fine equipment'\n- Green (Excellent) heroes: add 'green glow'\n- White (Common) heroes: keep simple style\n- All heroes use Q-version cartoon style for consistent game art style"
+  }
+}
+
