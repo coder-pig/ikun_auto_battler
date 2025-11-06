@@ -364,7 +364,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，白发苍苍，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, white-haired, holding powerful war bow, gold-trimmed armor, glowing bow and arrow, clean background
+Q-version cartoon style, game character portrait, full body, complete character, white-haired,drawing bow, holding powerful war bow, gold-trimmed armor, glowing bow and arrow, clean background
 ```
 
 ---

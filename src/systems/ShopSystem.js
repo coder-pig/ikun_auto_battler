@@ -181,6 +181,8 @@ class ShopSystem {
         // 获取品级颜色和职业图标
         const rarityColor = GameConfig.rarity[heroData.rarity].color;
         const classIcon = GameConfig.classes[heroData.class].icon;
+        // 文本颜色：白色品质用深色，其它品质用白色，保证对比度
+        const textColorHex = (heroData.rarity === 'white') ? '#333333' : '#ffffff';
         
         // 卡片主背景（灰白色，圆角，无边框）
         const bgGraphics = this.scene.add.graphics();
@@ -234,9 +236,9 @@ class ShopSystem {
         heroImage.setDisplaySize(width - 10, imageAreaHeight - 10);
         heroImage.setOrigin(0.5);
         
-        // 底部信息栏背景（圆角矩形，白色，左右占满）
+        // 底部信息栏背景（圆角矩形，使用品质颜色，左右占满）
         const bottomBgGraphics = this.scene.add.graphics();
-        bottomBgGraphics.fillStyle(0xFFFFFF, 1);
+        bottomBgGraphics.fillStyle(rarityColor, 1);
         // 恢复底部信息栏为四角圆角，外层由遮罩保证不溢出卡片圆角
         bottomBgGraphics.fillRoundedRect(0, height - 30, width, 30, 6);
         
@@ -247,7 +249,7 @@ class ShopSystem {
             heroData.name,
             {
                 fontSize: '12px',
-                fill: '#333333',
+                fill: textColorHex,
                 fontFamily: 'Microsoft YaHei',
                 fontStyle: 'bold'
             }
@@ -261,7 +263,7 @@ class ShopSystem {
             `💰 ${heroData.cost}`,
             {
                 fontSize: '12px',
-                fill: '#333333',
+                fill: textColorHex,
                 fontFamily: 'Microsoft YaHei',
                 fontStyle: 'bold'
             }
