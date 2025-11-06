@@ -227,10 +227,14 @@ class ShopSystem {
         
         // === 帧布局结构：英雄图片层（在职业图标下方） ===
         const imageAreaHeight = height - 30;
+        // 英雄卡片图片（依据英雄名称映射贴图）
+        const cardTexKey = (GameConfig.getHeroTextureKeyByName && typeof GameConfig.getHeroTextureKeyByName === 'function')
+            ? GameConfig.getHeroTextureKeyByName(heroData.name)
+            : 'hero_default';
         const heroImage = this.scene.add.image(
             width / 2,
             imageAreaHeight / 2,
-            'hero_default'
+            cardTexKey
         );
         // 图片占满整个上部区域
         heroImage.setDisplaySize(width - 10, imageAreaHeight - 10);

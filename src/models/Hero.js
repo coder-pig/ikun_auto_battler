@@ -69,8 +69,11 @@ class Hero {
         this.bg = this.scene.add.rectangle(0, 0, 60, 60, rarityColor);
         this.bg.setStrokeStyle(2, 0xffffff);
         
-        // 英雄图片
-        this.heroImage = this.scene.add.image(0, 0, 'hero_default');
+        // 英雄图片（按名称映射到具体贴图，缺省回退到 hero_default）
+        const texKey = (GameConfig.getHeroTextureKeyByName && typeof GameConfig.getHeroTextureKeyByName === 'function')
+            ? GameConfig.getHeroTextureKeyByName(this.name)
+            : 'hero_default';
+        this.heroImage = this.scene.add.image(0, 0, texKey);
         this.heroImage.setDisplaySize(45, 45); // 设置显示大小，稍小一点适配战斗场
         this.heroImage.setOrigin(0.5);
         

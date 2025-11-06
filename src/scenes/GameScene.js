@@ -16,6 +16,16 @@ class GameScene extends Phaser.Scene {
     preload() {
         // 加载默认英雄图片
         this.load.image('hero_default', 'assets/images/heroes/hero_default.png');
+
+        // 批量预加载英雄图片（根据 GameConfig.heroImageMap）
+        // 说明：键名与文件名保持一致（无扩展名），避免重复加载
+        if (GameConfig.heroImageMap) {
+            const keys = new Set(Object.values(GameConfig.heroImageMap));
+            keys.forEach((key) => {
+                const path = `assets/images/heroes/${key}.png`;
+                this.load.image(key, path);
+            });
+        }
     }
     
     /**

@@ -258,6 +258,76 @@ const GameConfig = {
         border: 0x7f8c8d,
         cellEmpty: 0x7f8c8d,
         cellOccupied: 0x27ae60
+    },
+
+    /**
+     * 英雄名称到贴图键名的映射（键名同文件名去掉扩展名）
+     * 说明：为确保与美术资源严格对应，这里使用手工映射，缺失项将回退到 hero_default
+     */
+    heroImageMap: {
+        // 坦克
+        '张飞': 'hero_zhangfei_white',
+        '牛金': 'hero_niujin_white',
+        '许褚': 'hero_xuchu_green',
+        '典韦': 'hero_dianwei_green',
+        '关羽': 'hero_guanyu_blue',
+        '夏侯惇': 'hero_xiahoudun_blue',
+        '赵云': 'hero_zhaoyun_purple',
+        '吕布': 'hero_lvbu_purple',
+        '关羽·神威': 'hero_guanyu_divine_orange',
+
+        // 近战
+        '周泰': 'hero_zhoutai_white',
+        '魏延': 'hero_weiyan_white',
+        '夏侯渊': 'hero_xiahouyuan_green',
+        '太史慈': 'hero_taishici_green',
+        '甘宁': 'hero_ganning_blue',
+        '马超': 'hero_machao_blue',
+        '关羽·武圣': 'hero_guanyu_warsaint_purple',
+        '张辽': 'hero_zhangliao_purple',
+        '吕布·战神': 'hero_lvbu_wargod_orange',
+
+        // 射手
+        '黄忠': 'hero_huangzhong_white',
+        '廖化': 'hero_liaohua_white',
+        '太史慈·神箭': 'hero_taishici_archer_green',
+        '张郃': 'hero_zhanghe_green',
+        '黄忠·老当益壮': 'hero_huangzhong_veteran_blue',
+        '孙尚香': 'hero_sunshangxiang_blue',
+        '吕蒙': 'hero_lvmeng_purple',
+        '陆逊': 'hero_luxun_purple',
+        '诸葛亮·羽扇纶巾': 'hero_zhugeliang_featherfan_orange',
+
+        // 法师
+        '左慈': 'hero_zuoci_white',
+        '于吉': 'hero_yuji_white',
+        '貂蝉': 'hero_diaochan_green',
+        '蔡文姬': 'hero_caiwenji_green',
+        '诸葛亮': 'hero_zhugeliang_blue',
+        '司马懿': 'hero_simayi_blue',
+        '庞统': 'hero_pangtong_purple',
+        '郭嘉': 'hero_guojia_purple',
+        '诸葛亮·七星灯': 'hero_zhugeliang_sevenstars_orange',
+
+        // 牧师
+        '华佗': 'hero_huatuo_white',
+        '吉平': 'hero_jiping_white',
+        '甄姬': 'hero_zhenji_green',
+        '大乔': 'hero_daqiao_green',
+        '小乔': 'hero_xiaoqiao_blue',
+        '孙尚香·枭姬': 'hero_sunshangxiang_valiant_blue',
+        '貂蝉·倾国': 'hero_diaochan_devastating_purple',
+        '蔡文姬·归汉': 'hero_caiwenji_return_purple',
+        '华佗·神医': 'hero_huatuo_divine_orange'
+    },
+
+    /**
+     * 获取英雄贴图键名
+     * @param {string} heroName 英雄中文名（与 GameConfig.heroes 中 name 一致）
+     * @returns {string} 贴图键名（用于 this.add.image 的 key）
+     */
+    getHeroTextureKeyByName(heroName) {
+        return (this.heroImageMap && this.heroImageMap[heroName]) ? this.heroImageMap[heroName] : 'hero_default';
     }
 };
 
