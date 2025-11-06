@@ -54,6 +54,16 @@ class Hero {
     createDisplay(x, y) {
         // 创建容器
         this.container = this.scene.add.container(x, y);
+        // 让容器本身可交互并成为拖拽手柄（即使隐藏背景也可拖）
+        // 放大命中区域，提升长按拖拽易用性（不改变视觉）
+        // 命中尺寸支持配置：GameConfig.ui.dragHitSize；默认 110
+        const hitSize = (GameConfig.ui && GameConfig.ui.dragHitSize) ? GameConfig.ui.dragHitSize : 110; // 命中区域边长（像素）
+        const halfHit = hitSize / 2;
+        this.container.setSize(hitSize, hitSize);
+        this.container.setInteractive(
+            new Phaser.Geom.Rectangle(-halfHit, -halfHit, hitSize, hitSize),
+            Phaser.Geom.Rectangle.Contains
+        );
         
         // 英雄卡片背景（使用品级颜色）
         const rarityColor = GameConfig.rarity[this.rarity].color;
@@ -61,42 +71,52 @@ class Hero {
         this.bg.setStrokeStyle(2, 0xffffff);
         
         // 英雄图片
-        this.heroImage = this.scene.add.image(0, -5, 'hero_default');
+        this.heroImage = this.scene.add.image(0, 0, 'hero_default');
         this.heroImage.setDisplaySize(45, 45); // 设置显示大小，稍小一点适配战斗场
         this.heroImage.setOrigin(0.5);
-        
-        // 英雄名字
-        this.nameText = this.scene.add.text(0, 8, this.name, {
-            fontSize: '10px',
-            fill: '#ffffff',
-            fontFamily: 'Microsoft YaHei'
-        });
-        this.nameText.setOrigin(0.5);
         
         // 血条背景
         this.hpBarBg = this.scene.add.rectangle(0, 25, 50, 6, 0x000000);
         this.hpBar = this.scene.add.rectangle(0, 25, 50, 6, 0x2ecc71);
         this.hpBar.setOrigin(0.5);
         
-        // 星级显示
-        this.starText = this.scene.add.text(0, -25, '★'.repeat(this.star), {
+        // 星级显示（头像上方居中：深色圆角底 + 金色星星）
+        const starPadding = 2;
+        this.starText = this.scene.add.text(0, -28, '★'.repeat(this.star), {
             fontSize: '10px',
-            fill: '#ffd700'
+            fill: '#ffd700',
+            fontFamily: 'Microsoft YaHei'
         });
-        this.starText.setOrigin(0.5);
+        this.starText.setOrigin(0.5, 1);
+        this.starText.setStroke('#000000', 2);
+        this.starText.setShadow(0, 0, '#000000', 3, true, true);
+        // 底板根据文字尺寸动态绘制（底对齐到文字）
+        const starBgW = this.starText.width + starPadding * 2;
+        const starBgH = this.starText.height + starPadding * 2;
+        const starBg = this.scene.add.graphics();
+        starBg.fillStyle(0x1f2a44, 0.7);
+        starBg.fillRoundedRect(-starBgW / 2, -28 - starBgH + starPadding, starBgW, starBgH, 4);
         
         // 添加到容器
-        this.container.add([this.bg, this.heroImage, this.nameText, this.hpBarBg, this.hpBar, this.starText]);
+        this.container.add([this.bg, this.heroImage, starBg, this.starText, this.hpBarBg, this.hpBar]);
         
-        // 设置交互
-        this.bg.setInteractive();
-        this.scene.input.setDraggable(this.bg);
+        // 设置交互：使用容器作为可拖拽对象
+        this.scene.input.setDraggable(this.container);
         
         // 保存引用
-        this.bg.hero = this;
         this.container.hero = this;
     }
     
+    /**
+     * 设置卡片背景可见性（战斗区隐藏，备战区显示）
+     * @param {boolean} visible - 是否可见
+     */
+    setCardBackgroundVisible(visible) {
+        if (this.bg) {
+            this.bg.setVisible(visible);
+        }
+    }
+
     /**
      * 更新英雄位置
      * @param {number} x - 新的X坐标

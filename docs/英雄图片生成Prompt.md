@@ -30,7 +30,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，魁梧体型，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, burly build, thick beard, holding long serpent-shaped spear, black heavy armor, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, burly build, thick beard, holding long serpent-shaped spear, black heavy armor, clean background
 ```
 
 ---
@@ -45,7 +45,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，稳重体型，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, sturdy build, holding large shield and war blade, thick heavy armor, defensive stance, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, sturdy build, holding large shield and war blade, thick heavy armor, defensive stance, clean background
 ```
 
 ---
@@ -60,7 +60,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，肌肉发达，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, muscular build, broad shoulders, dual wielding curved swords, bare-chested showing muscles, battle stance, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, muscular build, broad shoulders, dual wielding curved swords, bare-chested showing muscles, battle stance, clean background
 ```
 
 ---
@@ -75,7 +75,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，魁梧强壮，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, burly and strong, dual wielding war halberds, battle-worn armor, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, burly and strong, dual wielding war halberds, battle-worn armor, clean background
 ```
 
 ---
@@ -90,7 +90,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，飘逸长须，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, elegant long beard, holding giant crescent blade, green robe, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, elegant long beard, holding giant crescent blade, green robe, clean background
 ```
 
 ---
@@ -105,7 +105,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，独眼战将，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, one-eyed warrior, eye patch covering one eye, holding long spear, black and red armor, battle scars, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, one-eyed warrior, eye patch covering one eye, holding long spear, black and red armor, battle scars, clean background
 ```
 
 ---
@@ -120,7 +120,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持银色长�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding silver long spear, silver-white armor, flowing white cape, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding silver long spear, silver-white armor, flowing white cape, clean background
 ```
 
 ---
@@ -135,7 +135,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，头戴华丽头�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, wearing ornate helmet with feather decoration, holding cross-shaped halberd, gorgeous armor, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, wearing ornate helmet with feather decoration, holding cross-shaped halberd, gorgeous armor, clean background
 ```
 
 ---
@@ -150,7 +150,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，神化版本，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, deified version, golden halo surrounding, holding glowing giant crescent blade, luxurious gold-green robe, dragon-shaped aura surrounding, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, deified version, golden halo surrounding, holding glowing giant crescent blade, luxurious gold-green robe, dragon-shaped aura surrounding, clean background
 ```
 
 ---
@@ -167,7 +167,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，身上伤痕累�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, covered in scars, holding single-handed war blade, worn light armor, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, covered in scars, holding single-handed war blade, worn light armor, clean background
 ```
 
 ---
@@ -182,7 +182,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持大型战�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding large war blade, dark armor, attacking stance, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding large war blade, dark armor, attacking stance, clean background
 ```
 
 ---
@@ -197,7 +197,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，精瘦体型，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, lean build, holding long sword, light armor, agile stance, speed lines, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, lean build, holding long sword, light armor, agile stance, speed lines, clean background
 ```
 
 ---
@@ -212,7 +212,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，双手持战戟�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, dual wielding war halberds, blue armor, battle stance, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, dual wielding war halberds, blue armor, battle stance, clean background
 ```
 
 ---
@@ -227,7 +227,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持弯刀，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding curved sword, luxurious pirate-style armor, bell decorations, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding curved sword, luxurious pirate-style armor, bell decorations, clean background
 ```
 
 ---
@@ -242,7 +242,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持长枪，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding long spear, silver-white armor, white cape, charging stance, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding long spear, silver-white armor, white cape, charging stance, clean background
 ```
 
 ---
@@ -257,7 +257,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持巨型弯�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding giant crescent blade, gold-trimmed green robe, red cape, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding giant crescent blade, gold-trimmed green robe, red cape, clean background
 ```
 
 ---
@@ -272,7 +272,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持长刀，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding long blade, black armor, assault stance, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding long blade, black armor, assault stance, clean background
 ```
 
 ---
@@ -287,7 +287,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，神化版本，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, deified version, golden armor, holding glowing cross-shaped halberd, red war horse phantom surrounding, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, deified version, golden armor, holding glowing cross-shaped halberd, red war horse phantom surrounding, clean background
 ```
 
 ---
@@ -304,7 +304,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，白色胡须和�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, white beard and hair, holding longbow, light armor, aiming stance, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, white beard and hair, holding longbow, light armor, aiming stance, clean background
 ```
 
 ---
@@ -319,7 +319,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持弓箭，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding bow and arrow, simple armor, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding bow and arrow, simple armor, clean background
 ```
 
 ---
@@ -334,7 +334,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持强力战�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding powerful war bow, blue light armor, drawing bow stance, arrows surrounding, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding powerful war bow, blue light armor, drawing bow stance, arrows surrounding, clean background
 ```
 
 ---
@@ -349,7 +349,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持弩弓，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding crossbow, purple armor, tactical stance, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding crossbow, purple armor, tactical stance, clean background
 ```
 
 ---
@@ -364,7 +364,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，白发苍苍，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, white-haired, holding powerful war bow, gold-trimmed armor, glowing bow and arrow, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, white-haired, holding powerful war bow, gold-trimmed armor, glowing bow and arrow, clean background
 ```
 
 ---
@@ -379,7 +379,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，双手持弓，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, dual wielding bows, red battle dress armor, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, dual wielding bows, red battle dress armor, clean background
 ```
 
 ---
@@ -394,7 +394,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持长弓，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding longbow, white robe, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding longbow, white robe, clean background
 ```
 
 ---
@@ -409,7 +409,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持燃烧火�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding bow with burning flames, white scholarly robe armor, flames surrounding, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding bow with burning flames, white scholarly robe armor, flames surrounding, clean background
 ```
 
 ---
@@ -424,7 +424,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，神化版本，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, deified version, holding feather fan and repeating crossbow, white Taoist robe, Eight Trigrams formation surrounding, wisdom halo, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, deified version, holding feather fan and repeating crossbow, white Taoist robe, Eight Trigrams formation surrounding, wisdom halo, clean background
 ```
 
 ---
@@ -441,7 +441,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持魔法杖�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding magic staff, gray Taoist robe, mystic runes surrounding, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding magic staff, gray Taoist robe, mystic runes surrounding, clean background
 ```
 
 ---
@@ -456,7 +456,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持拂尘，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding whisk, white Taoist robe, talismans floating, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding whisk, white Taoist robe, talismans floating, clean background
 ```
 
 ---
@@ -471,7 +471,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持折扇，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding folding fan, gorgeous ancient costume, pink petals dancing, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding folding fan, gorgeous ancient costume, pink petals dancing, clean background
 ```
 
 ---
@@ -486,7 +486,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持古琴，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding guqin, light blue hanfu, musical notes floating, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding guqin, light blue hanfu, musical notes floating, clean background
 ```
 
 ---
@@ -501,7 +501,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，头戴纶巾，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, wearing silk headband, holding feather fan, white Taoist robe, flame spells surrounding, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, wearing silk headband, holding feather fan, white Taoist robe, flame spells surrounding, clean background
 ```
 
 ---
@@ -516,7 +516,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持魔法杖�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding magic staff, black Taoist robe, shadow spells surrounding, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding magic staff, black Taoist robe, shadow spells surrounding, clean background
 ```
 
 ---
@@ -531,7 +531,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持羽毛扇�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding feather fan, brown Taoist robe, chain spells surrounding, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding feather fan, brown Taoist robe, chain spells surrounding, clean background
 ```
 
 ---
@@ -546,7 +546,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持卷轴，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding scroll, white scholarly robe, mysterious halo, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding scroll, white scholarly robe, mysterious halo, clean background
 ```
 
 ---
@@ -561,7 +561,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，神化版本，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, deified version, holding feather fan, golden Taoist robe, seven star lamps surrounding, Eight Trigrams formation, wisdom divine light, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, deified version, holding feather fan, golden Taoist robe, seven star lamps surrounding, Eight Trigrams formation, wisdom divine light, clean background
 ```
 
 ---
@@ -578,7 +578,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持医书，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding medical book, white physician robe, herbs surrounding, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding medical book, white physician robe, herbs surrounding, clean background
 ```
 
 ---
@@ -593,7 +593,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持药瓶，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding medicine bottle, brown physician robe, potion glow, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding medicine bottle, brown physician robe, potion glow, clean background
 ```
 
 ---
@@ -608,7 +608,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持水袖，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding water sleeves, blue luxurious dress, water ripples surrounding, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding water sleeves, blue luxurious dress, water ripples surrounding, clean background
 ```
 
 ---
@@ -623,7 +623,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持花篮，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding flower basket, pink luxurious dress, petals dancing, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding flower basket, pink luxurious dress, petals dancing, clean background
 ```
 
 ---
@@ -638,7 +638,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持折扇，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding folding fan, light green luxurious dress, halo surrounding, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding folding fan, light green luxurious dress, halo surrounding, clean background
 ```
 
 ---
@@ -653,7 +653,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持长剑，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding long sword, red and white battle dress, healing aura, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding long sword, red and white battle dress, healing aura, clean background
 ```
 
 ---
@@ -668,7 +668,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持月形扇�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding moon-shaped fan, gorgeous golden ancient costume, moonlight surrounding, shields surrounding, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding moon-shaped fan, gorgeous golden ancient costume, moonlight surrounding, shields surrounding, clean background
 ```
 
 ---
@@ -683,7 +683,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，手持古琴，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, holding guqin, luxurious hanfu, musical halo, resurrection light, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, holding guqin, luxurious hanfu, musical halo, resurrection light, clean background
 ```
 
 ---
@@ -698,7 +698,7 @@ Q版卡通风格，游戏角色立绘，全身，完整身体，神化版本，�
 
 **English Prompt:**
 ```
-Q-version cartoon style, game character portrait, full body, complete character, deified version, holding immortal herbs, golden physician robe, sacred halo, magic circle surrounding, life light, game card style, clean background
+Q-version cartoon style, game character portrait, full body, complete character, deified version, holding immortal herbs, golden physician robe, sacred halo, magic circle surrounding, life light, clean background
 ```
 
 ---

@@ -181,103 +181,96 @@ class ShopSystem {
         // 获取品级颜色和职业图标
         const rarityColor = GameConfig.rarity[heroData.rarity].color;
         const classIcon = GameConfig.classes[heroData.class].icon;
-        const className = GameConfig.classes[heroData.class].name;
         
-        // 卡片背景（使用品级颜色）
+        // 卡片主背景（灰白色，圆角，无边框）
+        const bgGraphics = this.scene.add.graphics();
+        bgGraphics.fillStyle(0xE8E8E8, 1);
+        bgGraphics.fillRoundedRect(0, 0, width, height, 8);
+
+        // 使用圆角遮罩裁剪整个卡片，避免顶部小白角，并保证四角统一圆角
+        const clipGraphics = this.scene.add.graphics();
+        clipGraphics.fillStyle(0xffffff, 1);
+        clipGraphics.fillRoundedRect(0, 0, width, height, 8);
+        // 遮罩坐标与容器保持一致
+        clipGraphics.setPosition(x, y);
+        const cardMask = clipGraphics.createGeometryMask();
+        container.setMask(cardMask);
+        clipGraphics.setVisible(false);
+        // 容器销毁时同步清理遮罩图形
+        container.on('destroy', () => clipGraphics.destroy());
+        
+        // 创建交互区域（使用透明矩形）
         const bg = this.scene.add.rectangle(
             width / 2,
             height / 2,
-            width - 10,
-            height - 10,
-            rarityColor
+            width,
+            height,
+            0xE8E8E8,
+            0
         );
-        bg.setStrokeStyle(3, 0xffffff);
         bg.setInteractive({ useHandCursor: true });
         
-        // 英雄图片
+        // === 职业图标（左上角，无背景，增加内边距避免被裁切） ===
+        const classIconText = this.scene.add.text(
+            6,
+            6,
+            classIcon,
+            {
+                fontSize: '18px',
+                fontFamily: 'Microsoft YaHei',
+                padding: { top: 4, left: 3, right: 3, bottom: 2 }
+            }
+        );
+        classIconText.setOrigin(0, 0);
+        
+        // === 帧布局结构：英雄图片层（在职业图标下方） ===
+        const imageAreaHeight = height - 30;
         const heroImage = this.scene.add.image(
             width / 2,
-            45,
+            imageAreaHeight / 2,
             'hero_default'
         );
-        heroImage.setDisplaySize(60, 60); // 设置显示大小
+        // 图片占满整个上部区域
+        heroImage.setDisplaySize(width - 10, imageAreaHeight - 10);
         heroImage.setOrigin(0.5);
         
-        // 英雄名字
+        // 底部信息栏背景（圆角矩形，白色，左右占满）
+        const bottomBgGraphics = this.scene.add.graphics();
+        bottomBgGraphics.fillStyle(0xFFFFFF, 1);
+        // 恢复底部信息栏为四角圆角，外层由遮罩保证不溢出卡片圆角
+        bottomBgGraphics.fillRoundedRect(0, height - 30, width, 30, 6);
+        
+        // 英雄名字（左侧，加粗）
         const nameText = this.scene.add.text(
-            width / 2,
-            75,
+            12,
+            height - 15,
             heroData.name,
             {
-                fontSize: '13px',
-                fill: '#ffffff',
+                fontSize: '12px',
+                fill: '#333333',
                 fontFamily: 'Microsoft YaHei',
                 fontStyle: 'bold'
             }
         );
-        nameText.setOrigin(0.5);
+        nameText.setOrigin(0, 0.5);
         
-        // 职业标签
-        const classText = this.scene.add.text(
-            width / 2,
-            92,
-            className,
-            {
-                fontSize: '10px',
-                fill: '#ffdd00',
-                fontFamily: 'Microsoft YaHei'
-            }
-        );
-        classText.setOrigin(0.5);
-        
-        // 星级
-        const starText = this.scene.add.text(
-            width / 2,
-            107,
-            '★'.repeat(heroData.star),
+        // 费用显示（右下角，去掉背景，图标与数字同一行）
+        const costText = this.scene.add.text(
+            width - 10,
+            height - 15,
+            `💰 ${heroData.cost}`,
             {
                 fontSize: '12px',
-                fill: '#ffd700'
-            }
-        );
-        starText.setOrigin(0.5);
-        
-        // 属性信息
-        const statsText = this.scene.add.text(
-            width / 2,
-            height / 2 + 35,
-            `⚔️${heroData.attack}  ❤️${heroData.hp}`,
-            {
-                fontSize: '11px',
-                fill: '#ffffff'
-            }
-        );
-        statsText.setOrigin(0.5);
-        
-        // 价格标签
-        const priceTag = this.scene.add.rectangle(
-            width / 2,
-            height - 20,
-            60,
-            25,
-            0xf39c12
-        );
-        priceTag.setStrokeStyle(2, 0xffffff);
-        
-        const priceText = this.scene.add.text(
-            width / 2,
-            height - 20,
-            `${heroData.cost} 💰`,
-            {
-                fontSize: '14px',
-                fill: '#ffffff',
+                fill: '#333333',
                 fontFamily: 'Microsoft YaHei',
                 fontStyle: 'bold'
             }
         );
-        priceText.setOrigin(0.5);
+        // 右对齐到卡片内边距
+        costText.setOrigin(1, 0.5);
         
-        container.add([bg, heroImage, nameText, classText, starText, statsText, priceTag, priceText]);
+        // 按照帧布局顺序添加：背景 -> 英雄图片 -> 职业图标背景 -> 职业图标 -> 底部信息栏
+        container.add([bgGraphics, bg, heroImage, bottomBgGraphics, nameText, costText, classIconText]);
         
         // 点击购买
         bg.on('pointerdown', () => this.buyHero(heroData, container));

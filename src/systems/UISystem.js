@@ -44,100 +44,105 @@ class UISystem {
     createTopBar() {
         // 将顶部信息条移动到英雄池区域左侧的信息面板中
         const shop = GameConfig.shop;
-        const panelX = 140;
+        const panelX = 240;
         const panelY = shop.startY + shop.cardHeight / 2;
         const panelW = 240;
         const panelH = shop.cardHeight + 40;
-        const left = panelX - panelW / 2 + 12;
-        const top = panelY - panelH / 2 + 12;
+        const left = panelX - panelW / 2 + 15;
+        const top = panelY - panelH / 2 + 15;
 
-        // 信息面板背景
-        this.infoPanelBg = this.scene.add.rectangle(
-            panelX,
-            panelY,
-            panelW,
-            panelH,
-            GameConfig.colors.shopBg,
-            0.95
-        );
-        this.infoPanelBg.setStrokeStyle(2, GameConfig.colors.border);
         const uiDepth = 100;
-        this.infoPanelBg.setDepth(uiDepth);
+        
+        // 创建容器来管理所有UI元素
+        this.infoContainer = this.scene.add.container(0, 0);
+        this.infoContainer.setDepth(uiDepth);
 
         // 第一行：关卡数（左） + 战斗区人数（右）
-        const boxW = 100;
-        const boxH = 40;
-        const gapX = 12;
-        const gapY = 12;
+        const boxW = 106;
+        const boxH = 50;
+        const gapX = 8;
+        const gapY = 8;
 
-        // 关卡
-        this.roundBox = this.scene.add.rectangle(left + boxW / 2, top + boxH / 2, boxW, boxH, 0x2c3e50, 1);
-        this.roundBox.setStrokeStyle(2, GameConfig.colors.border);
-        this.roundLabel = this.scene.add.text(left + 8, this.roundBox.y, '关卡:', { fontSize: '14px', fill: '#ffffff', fontFamily: 'Microsoft YaHei' });
-        this.roundLabel.setOrigin(0, 0.5);
-        this.roundText = this.scene.add.text(this.roundBox.x + 28, this.roundBox.y, '1', { fontSize: '20px', fill: '#ffd700', fontFamily: 'Microsoft YaHei', fontStyle: 'bold' });
-        this.roundText.setOrigin(0, 0.5);
-        this.roundBox.setDepth(uiDepth); this.roundLabel.setDepth(uiDepth); this.roundText.setDepth(uiDepth);
+        // 关卡卡片（圆角）
+        const roundGraphics = this.scene.add.graphics();
+        roundGraphics.fillStyle(0x34495e, 1);
+        roundGraphics.fillRoundedRect(left, top, boxW, boxH, 8);
+        this.roundLabel = this.scene.add.text(left + 10, top + 12, '关卡:', { fontSize: '13px', fill: '#95a5a6', fontFamily: 'Microsoft YaHei' });
+        this.roundLabel.setOrigin(0, 0);
+        this.roundText = this.scene.add.text(left + boxW - 10, top + 12, '1', { fontSize: '24px', fill: '#ffd700', fontFamily: 'Microsoft YaHei', fontStyle: 'bold' });
+        this.roundText.setOrigin(1, 0);
+        this.infoContainer.add([roundGraphics, this.roundLabel, this.roundText]);
 
-        // 战斗区人数
-        const rightBoxX = left + boxW + gapX + boxW / 2;
-        this.battleBox = this.scene.add.rectangle(rightBoxX, top + boxH / 2, boxW, boxH, 0x2c3e50, 1);
-        this.battleBox.setStrokeStyle(2, GameConfig.colors.border);
-        this.battleCountLabel = this.scene.add.text(this.battleBox.x - boxW / 2 + 8, this.battleBox.y, '上阵数:', { fontSize: '14px', fill: '#ffffff', fontFamily: 'Microsoft YaHei' });
-        this.battleCountLabel.setOrigin(0, 0.5);
-        this.battleCountText = this.scene.add.text(this.battleBox.x + 16, this.battleBox.y, '0/10', { fontSize: '20px', fill: '#2ecc71', fontFamily: 'Microsoft YaHei', fontStyle: 'bold' });
-        this.battleCountText.setOrigin(0, 0.5);
-        this.battleBox.setDepth(uiDepth); this.battleCountLabel.setDepth(uiDepth); this.battleCountText.setDepth(uiDepth);
+        // 战斗区人数卡片（圆角）
+        const rightBoxX = left + boxW + gapX;
+        const battleGraphics = this.scene.add.graphics();
+        battleGraphics.fillStyle(0x34495e, 1);
+        battleGraphics.fillRoundedRect(rightBoxX, top, boxW, boxH, 8);
+        this.battleCountLabel = this.scene.add.text(rightBoxX + 10, top + 12, '上阵数:', { fontSize: '13px', fill: '#95a5a6', fontFamily: 'Microsoft YaHei' });
+        this.battleCountLabel.setOrigin(0, 0);
+        this.battleCountText = this.scene.add.text(rightBoxX + boxW - 10, top + 12, '0/3', { fontSize: '24px', fill: '#2ecc71', fontFamily: 'Microsoft YaHei', fontStyle: 'bold' });
+        this.battleCountText.setOrigin(1, 0);
+        this.infoContainer.add([battleGraphics, this.battleCountLabel, this.battleCountText]);
 
-        // 第二行：等级+经验条（左，宽一些） + 金币（右）
-        const row2Y = top + boxH + gapY + boxH / 2;
-        const wideW = boxW;
-        this.levelBox = this.scene.add.rectangle(left + wideW / 2, row2Y, wideW, boxH, 0x2c3e50, 1);
-        this.levelBox.setStrokeStyle(2, GameConfig.colors.border);
-        this.levelLabel = this.scene.add.text(this.levelBox.x - wideW / 2 + 8, this.levelBox.y, '等级:', { fontSize: '14px', fill: '#ffffff', fontFamily: 'Microsoft YaHei' });
-        this.levelLabel.setOrigin(0, 0.5);
-        this.levelText = this.scene.add.text(this.levelBox.x - wideW / 2 + 60, this.levelBox.y, '1', { fontSize: '18px', fill: '#3498db', fontFamily: 'Microsoft YaHei', fontStyle: 'bold' });
-        this.levelText.setOrigin(0, 0.5);
-        this.expBarBg = this.scene.add.rectangle(this.levelBox.x - wideW / 2 + 58, this.levelBox.y + 14, 84, 10, 0x34495e);
+        // 第二行：等级+经验条（左） + 金币（右）
+        const row2Y = top + boxH + gapY;
+        
+        // 等级卡片
+        const levelGraphics = this.scene.add.graphics();
+        levelGraphics.fillStyle(0x34495e, 1);
+        levelGraphics.fillRoundedRect(left, row2Y, boxW, boxH, 8);
+        this.levelLabel = this.scene.add.text(left + 10, row2Y + 10, '等级:', { fontSize: '13px', fill: '#95a5a6', fontFamily: 'Microsoft YaHei' });
+        this.levelLabel.setOrigin(0, 0);
+        this.levelText = this.scene.add.text(left + 50, row2Y + 8, '1', { fontSize: '16px', fill: '#3498db', fontFamily: 'Microsoft YaHei', fontStyle: 'bold' });
+        this.levelText.setOrigin(0, 0);
+        this.expText = this.scene.add.text(left + 70, row2Y + 10, '0/2', { fontSize: '11px', fill: '#95a5a6', fontFamily: 'Microsoft YaHei' });
+        this.expText.setOrigin(0, 0);
+        // 经验条
+        this.expBarBg = this.scene.add.rectangle(left + 10, row2Y + 36, boxW - 20, 6, 0x2c3e50);
         this.expBarBg.setOrigin(0, 0.5);
-        this.expBar = this.scene.add.rectangle(this.levelBox.x - wideW / 2 + 58, this.levelBox.y + 14, 0, 8, 0x3498db);
+        this.expBar = this.scene.add.rectangle(left + 10, row2Y + 36, 0, 6, 0x3498db);
         this.expBar.setOrigin(0, 0.5);
-        this.expText = this.scene.add.text(this.levelBox.x - wideW / 2 + 58, this.levelBox.y - 14, '0/2', { fontSize: '12px', fill: '#ffffff', fontFamily: 'Microsoft YaHei' });
-        this.expText.setOrigin(0, 0.5);
-        this.levelBox.setDepth(uiDepth); this.levelLabel.setDepth(uiDepth); this.levelText.setDepth(uiDepth); this.expBarBg.setDepth(uiDepth); this.expBar.setDepth(uiDepth); this.expText.setDepth(uiDepth);
+        this.infoContainer.add([levelGraphics, this.levelLabel, this.levelText, this.expText, this.expBarBg, this.expBar]);
 
-        // 金币
-        this.goldBox = this.scene.add.rectangle(rightBoxX, row2Y, boxW, boxH, 0x2c3e50, 1);
-        this.goldBox.setStrokeStyle(2, GameConfig.colors.border);
-        this.goldIcon = this.scene.add.text(this.goldBox.x - boxW / 2 + 8, this.goldBox.y, '💰', { fontSize: '18px' });
-        this.goldIcon.setOrigin(0, 0.5);
-        this.goldText = this.scene.add.text(this.goldBox.x - boxW / 2 + 36, this.goldBox.y, '10', { fontSize: '20px', fill: '#ffd700', fontFamily: 'Microsoft YaHei', fontStyle: 'bold' });
-        this.goldText.setOrigin(0, 0.5);
-        this.goldBox.setDepth(uiDepth); this.goldIcon.setDepth(uiDepth); this.goldText.setDepth(uiDepth);
+        // 金币卡片
+        const goldGraphics = this.scene.add.graphics();
+        goldGraphics.fillStyle(0x34495e, 1);
+        goldGraphics.fillRoundedRect(rightBoxX, row2Y, boxW, boxH, 8);
+        this.goldIcon = this.scene.add.text(rightBoxX + 10, row2Y + 14, '💰', { fontSize: '20px' });
+        this.goldIcon.setOrigin(0, 0);
+        this.goldText = this.scene.add.text(rightBoxX + boxW - 10, row2Y + 14, '15', { fontSize: '24px', fill: '#ffd700', fontFamily: 'Microsoft YaHei', fontStyle: 'bold' });
+        this.goldText.setOrigin(1, 0);
+        this.infoContainer.add([goldGraphics, this.goldIcon, this.goldText]);
 
         // 第三行：购买经验 与 刷新
-        const row3Y = row2Y + boxH + gapY + boxH / 2;
-        // 购买经验
-        this.buyExpBtn = this.scene.add.rectangle(left + boxW / 2, row3Y, boxW, boxH, 0x2c3e50, 1);
-        this.buyExpBtn.setStrokeStyle(2, GameConfig.colors.border);
+        const row3Y = row2Y + boxH + gapY;
+        
+        // 购买经验按钮
+        const buyExpGraphics = this.scene.add.graphics();
+        buyExpGraphics.fillStyle(0x34495e, 1);
+        buyExpGraphics.fillRoundedRect(left, row3Y, boxW, boxH, 8);
+        this.buyExpBtn = this.scene.add.rectangle(left + boxW / 2, row3Y + boxH / 2, boxW, boxH, 0x34495e, 0);
         this.buyExpBtn.setInteractive({ useHandCursor: true });
         const expCost = GameConfig.economy.buyExpCost;
         const expVal = GameConfig.economy.buyExpValue;
-        this.buyExpText = this.scene.add.text(this.buyExpBtn.x, this.buyExpBtn.y - 6, '购买经验', { fontSize: '14px', fill: '#ffffff', fontFamily: 'Microsoft YaHei' });
-        this.buyExpText.setOrigin(0.5);
-        this.buyExpSub = this.scene.add.text(this.buyExpBtn.x, this.buyExpBtn.y + 10, `+${expVal} (${expCost}💰)`, { fontSize: '12px', fill: '#ffd700', fontFamily: 'Microsoft YaHei' });
-        this.buyExpSub.setOrigin(0.5);
+        this.buyExpText = this.scene.add.text(left + boxW / 2, row3Y + 14, '购买经验', { fontSize: '14px', fill: '#ffffff', fontFamily: 'Microsoft YaHei', fontStyle: 'bold' });
+        this.buyExpText.setOrigin(0.5, 0);
+        this.buyExpSub = this.scene.add.text(left + boxW / 2, row3Y + 30, `+${expVal} (${expCost}💰)`, { fontSize: '11px', fill: '#ffd700', fontFamily: 'Microsoft YaHei' });
+        this.buyExpSub.setOrigin(0.5, 0);
         this.buyExpBtn.on('pointerdown', () => this.onBuyExp());
-        this.buyExpBtn.setDepth(uiDepth); this.buyExpText.setDepth(uiDepth); this.buyExpSub.setDepth(uiDepth);
+        this.infoContainer.add([buyExpGraphics, this.buyExpBtn, this.buyExpText, this.buyExpSub]);
 
-        // 刷新（移入面板内）
-        this.refreshBtn = this.scene.add.rectangle(rightBoxX, row3Y, boxW, boxH, 0x3498db, 1);
-        this.refreshBtn.setStrokeStyle(2, 0xffffff);
+        // 刷新按钮
+        const refreshGraphics = this.scene.add.graphics();
+        refreshGraphics.fillStyle(0x3498db, 1);
+        refreshGraphics.fillRoundedRect(rightBoxX, row3Y, boxW, boxH, 8);
+        this.refreshBtn = this.scene.add.rectangle(rightBoxX + boxW / 2, row3Y + boxH / 2, boxW, boxH, 0x3498db, 0);
         this.refreshBtn.setInteractive({ useHandCursor: true });
-        this.refreshBtnText = this.scene.add.text(this.refreshBtn.x, this.refreshBtn.y, `刷新 (${this.scene.shopSystem.config.refreshCost}💰)`, { fontSize: '14px', fill: '#ffffff', fontFamily: 'Microsoft YaHei' });
+        this.refreshBtnText = this.scene.add.text(rightBoxX + boxW / 2, row3Y + boxH / 2, `刷新 (${this.scene.shopSystem.config.refreshCost}💰)`, { fontSize: '14px', fill: '#ffffff', fontFamily: 'Microsoft YaHei', fontStyle: 'bold' });
         this.refreshBtnText.setOrigin(0.5);
         this.refreshBtn.on('pointerdown', () => this.scene.shopSystem.onRefreshClick());
-        this.refreshBtn.setDepth(uiDepth); this.refreshBtnText.setDepth(uiDepth);
+        this.infoContainer.add([refreshGraphics, this.refreshBtn, this.refreshBtnText]);
+        
         // 赋给 ShopSystem 用于禁用/启用
         this.scene.shopSystem.refreshBtn = this.refreshBtn;
         this.scene.shopSystem.refreshBtnText = this.refreshBtnText;

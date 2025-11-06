@@ -19,7 +19,17 @@ const config = {
     },
     scale: {
         mode: Phaser.Scale.FIT,
-        autoCenter: Phaser.Scale.CENTER_BOTH
+        autoCenter: Phaser.Scale.CENTER_BOTH,
+        // 高DPI屏幕优化
+        resolution: window.devicePixelRatio || 1
+    },
+    // 启用抗锯齿，让画面更清晰
+    pixelArt: false,
+    antialias: true,
+    // 渲染配置优化
+    render: {
+        antialiasGL: true,
+        pixelArt: false
     }
 };
 

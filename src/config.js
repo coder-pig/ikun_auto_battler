@@ -31,8 +31,8 @@ const GameConfig = {
     // 商店英雄池配置（置于底部，避免与备战区重叠）
     shop: {
         slots: 5,
-        // 居中摆放 5 张卡片（总宽 660）
-        startX: 310,
+        // 居中摆放 5 张卡片（总宽 660），向右偏移留出左侧操作面板空间
+        startX: 490,
         startY: 520,
         gap: 15,
         cardWidth: 120,

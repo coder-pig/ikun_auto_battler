@@ -43,16 +43,18 @@ class GridCell {
         );
         this.bg.setStrokeStyle(2, 0x7f8c8d);
         
-        // 格子坐标文本（用于调试）
-        this.coordText = this.scene.add.text(
-            this.x - this.size / 2 + 5,
-            this.y - this.size / 2 + 5,
-            `${this.row},${this.col}`,
-            {
-                fontSize: '10px',
-                fill: '#7f8c8d'
-            }
-        );
+        // 格子坐标文本（仅战斗区/调试使用；备战区不显示数字）
+        if (this.type === 'battle') {
+            this.coordText = this.scene.add.text(
+                this.x - this.size / 2 + 5,
+                this.y - this.size / 2 + 5,
+                `${this.row},${this.col}`,
+                {
+                    fontSize: '10px',
+                    fill: '#7f8c8d'
+                }
+            );
+        }
         
         // 设置交互（作为放置目标）
         this.bg.setInteractive();

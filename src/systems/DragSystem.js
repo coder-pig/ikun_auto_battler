@@ -28,6 +28,46 @@ class DragSystem {
         // 设置拖拽事件监听
         this.setupDragListeners();
     }
+
+    /**
+     * 创建并显示拖拽光晕（白色半透明圆）
+     * @param {Hero} hero - 当前拖拽的英雄
+     */
+    showDragHalo(hero) {
+        const radius = (GameConfig.ui && GameConfig.ui.dragHaloRadius) ? GameConfig.ui.dragHaloRadius : 110;
+        // 用 Graphics 画一个半透明白色圆，并加一层浅色描边
+        const g = this.scene.add.graphics();
+        g.fillStyle(0xffffff, 0.2);
+        g.fillCircle(0, 0, radius);
+        g.lineStyle(4, 0x95a5a6, 0.45);
+        g.strokeCircle(0, 0, radius);
+        g.setDepth(1000);
+        g.x = hero.container.x;
+        g.y = hero.container.y;
+        this.dragHalo = g;
+    }
+
+    /**
+     * 更新拖拽光晕的位置
+     * @param {number} x - 新的X坐标
+     * @param {number} y - 新的Y坐标
+     */
+    updateDragHaloPosition(x, y) {
+        if (this.dragHalo) {
+            this.dragHalo.x = x;
+            this.dragHalo.y = y;
+        }
+    }
+
+    /**
+     * 隐藏并销毁拖拽光晕
+     */
+    hideDragHalo() {
+        if (this.dragHalo) {
+            this.dragHalo.destroy();
+            this.dragHalo = null;
+        }
+    }
     
     /**
      * 设置所有格子为放置区域
@@ -108,8 +148,16 @@ class DragSystem {
 
             // 立即将英雄移动到指针位置，避免起手位移偏差
             this.draggedHero.setPosition(pointer.x, pointer.y);
+            // 放大英雄并显示拖拽光晕
+            this.scene.tweens.add({
+                targets: this.draggedHero.container,
+                scaleX: 1.2,
+                scaleY: 1.2,
+                duration: 120,
+                ease: 'Quad.Out'
+            });
+            this.showDragHalo(this.draggedHero);
 
-            
             // 显示回收区
             this.showRecycleZone();
         });
@@ -120,7 +168,8 @@ class DragSystem {
             
             // 使用指针坐标，确保居中跟随，不受子对象原点影响
             gameObject.hero.setPosition(pointer.x, pointer.y);
-            // 无动效版本：无需处理拖拽光晕
+            // 跟随移动拖拽光晕
+            this.updateDragHaloPosition(pointer.x, pointer.y);
         });
         
         // 拖拽结束
@@ -160,6 +209,16 @@ class DragSystem {
             this.originalPosition = null;
             this.isDragging = false;
             hero.container.setDepth(0);
+
+            // 恢复缩放并移除光晕
+            this.scene.tweens.add({
+                targets: hero.container,
+                scaleX: 1,
+                scaleY: 1,
+                duration: 120,
+                ease: 'Quad.Out'
+            });
+            this.hideDragHalo();
         });
         
         // 放置到目标
@@ -228,6 +287,10 @@ class DragSystem {
         const { x, y } = targetCell.getCenter();
         hero.setPosition(x, y);
         targetCell.occupy(hero);
+        // 备战区显示卡片背景
+        if (typeof hero.setCardBackgroundVisible === 'function') {
+            hero.setCardBackgroundVisible(true);
+        }
         
         // 从战斗区数组移除，确保计数更新
         const battleIdx = this.scene.battleHeroes.indexOf(hero);
@@ -301,6 +364,10 @@ class DragSystem {
         const clampedX = Phaser.Math.Clamp(x, b.left + 30, b.right - 30);
         const clampedY = Phaser.Math.Clamp(y, b.top + 30, b.bottom - 30);
         hero.setPosition(clampedX, clampedY);
+        // 战斗区隐藏卡片背景
+        if (typeof hero.setCardBackgroundVisible === 'function') {
+            hero.setCardBackgroundVisible(false);
+        }
 
         // 更新数组归属：从备战区移除，加入战斗区
         const idx = this.scene.prepHeroes.indexOf(hero);
