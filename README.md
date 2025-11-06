@@ -98,7 +98,7 @@ php -S localhost:8000
 ## 🗂️ 项目结构
 
 ```
-ikun_jiu_yeye/
+ikun_auto_battler/
 ├── index.html              # 游戏入口
 ├── README.md              # 本文件
 ├── src/

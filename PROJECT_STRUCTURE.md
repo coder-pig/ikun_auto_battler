@@ -12,6 +12,27 @@ ikun_jiu_yeye/
 ├── PROJECT_STRUCTURE.md   # 项目结构说明（本文件）
 ├── .gitignore             # Git忽略配置
 │
+├── assets/                # 游戏资源目录 ⭐新增
+│   ├── README.md          # 资源说明文档
+│   ├── images/            # 图片资源
+│   │   ├── heroes/        # 英雄图片
+│   │   ├── monsters/      # 怪物图片
+│   │   ├── ui/            # UI元素
+│   │   ├── backgrounds/   # 背景图
+│   │   ├── effects/       # 特效图片
+│   │   └── artifacts/     # 神器图标
+│   ├── audio/             # 音频资源
+│   │   ├── bgm/           # 背景音乐
+│   │   ├── sfx/           # 音效
+│   │   └── voice/         # 语音
+│   └── fonts/             # 字体文件
+│
+├── docs/                  # 文档目录
+│   ├── 游戏核心玩法设计.md
+│   ├── 英雄图片生成Prompt.md
+│   ├── hero_image_prompts.json
+│   └── 项目完成总结.md
+│
 └── src/                   # 源代码目录
     ├── main.js            # 游戏启动入口
     ├── config.js          # 游戏配置文件
@@ -25,7 +46,10 @@ ikun_jiu_yeye/
     │   ├── BattleSystem.js   # 战斗系统
     │   ├── ShopSystem.js     # 商店系统
     │   ├── DragSystem.js     # 拖拽系统
-    │   └── UISystem.js       # UI系统
+    │   ├── UISystem.js       # UI系统
+    │   ├── SkillSystem.js    # 技能系统
+    │   ├── MergeSystem.js    # 合成系统
+    │   └── ArtifactSystem.js # 神器系统
     │
     └── scenes/            # 游戏场景层
         └── GameScene.js   # 主游戏场景
@@ -342,6 +366,13 @@ GridCell 状态更新
 ### 添加音效
 1. 使用 Phaser 音频系统
 2. 在战斗、购买等时机播放音效
+3. 将音频文件放在 `assets/audio/` 目录下
+
+### 添加游戏资源
+1. 将图片资源放在 `assets/images/` 对应子目录
+2. 参考 `assets/README.md` 了解详细的资源规格
+3. 使用 Phaser 的 `load` 方法预加载资源
+4. 遵循命名规范以便管理
 
 ## 性能优化
 
@@ -349,6 +380,8 @@ GridCell 状态更新
 - 合理控制战斗循环频率
 - 及时销毁不需要的对象
 - 使用精灵图集替代单独图片
+- 压缩图片和音频资源
+- 按需加载非关键资源
 
 ## 总结
 

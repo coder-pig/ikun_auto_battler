@@ -194,16 +194,14 @@ class ShopSystem {
         bg.setStrokeStyle(3, 0xffffff);
         bg.setInteractive({ useHandCursor: true });
         
-        // 职业图标（大）
-        const icon = this.scene.add.text(
+        // 英雄图片
+        const heroImage = this.scene.add.image(
             width / 2,
-            35,
-            classIcon,
-            {
-                fontSize: '48px'
-            }
+            45,
+            'hero_default'
         );
-        icon.setOrigin(0.5);
+        heroImage.setDisplaySize(60, 60); // 设置显示大小
+        heroImage.setOrigin(0.5);
         
         // 英雄名字
         const nameText = this.scene.add.text(
@@ -279,7 +277,7 @@ class ShopSystem {
         );
         priceText.setOrigin(0.5);
         
-        container.add([bg, icon, nameText, classText, starText, statsText, priceTag, priceText]);
+        container.add([bg, heroImage, nameText, classText, starText, statsText, priceTag, priceText]);
         
         // 点击购买
         bg.on('pointerdown', () => this.buyHero(heroData, container));

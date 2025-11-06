@@ -1,5 +1,5 @@
 {
-  "name": "auto-chess-game",
+  "name": "ikun_auto_battler",
   "version": "1.0.0",
   "description": "基于 Phaser.js 开发的自走棋小游戏",
   "main": "index.html",

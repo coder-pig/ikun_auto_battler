@@ -60,12 +60,10 @@ class Hero {
         this.bg = this.scene.add.rectangle(0, 0, 60, 60, rarityColor);
         this.bg.setStrokeStyle(2, 0xffffff);
         
-        // 职业图标
-        const classIcon = GameConfig.classes[this.class].icon;
-        this.classIconText = this.scene.add.text(0, -10, classIcon, {
-            fontSize: '16px'
-        });
-        this.classIconText.setOrigin(0.5);
+        // 英雄图片
+        this.heroImage = this.scene.add.image(0, -5, 'hero_default');
+        this.heroImage.setDisplaySize(45, 45); // 设置显示大小，稍小一点适配战斗场
+        this.heroImage.setOrigin(0.5);
         
         // 英雄名字
         this.nameText = this.scene.add.text(0, 8, this.name, {
@@ -88,7 +86,7 @@ class Hero {
         this.starText.setOrigin(0.5);
         
         // 添加到容器
-        this.container.add([this.bg, this.classIconText, this.nameText, this.hpBarBg, this.hpBar, this.starText]);
+        this.container.add([this.bg, this.heroImage, this.nameText, this.hpBarBg, this.hpBar, this.starText]);
         
         // 设置交互
         this.bg.setInteractive();

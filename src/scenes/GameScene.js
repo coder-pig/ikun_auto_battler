@@ -11,6 +11,14 @@ class GameScene extends Phaser.Scene {
     }
     
     /**
+     * 预加载游戏资源
+     */
+    preload() {
+        // 加载默认英雄图片
+        this.load.image('hero_default', 'assets/images/heroes/hero_default.png');
+    }
+    
+    /**
      * 创建游戏场景
      */
     create() {
