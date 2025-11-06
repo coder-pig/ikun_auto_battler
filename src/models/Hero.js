@@ -54,16 +54,15 @@ class Hero {
     createDisplay(x, y) {
         // 创建容器
         this.container = this.scene.add.container(x, y);
-        // 让容器本身可交互并成为拖拽手柄（即使隐藏背景也可拖）
         // 放大命中区域，提升长按拖拽易用性（不改变视觉）
         // 命中尺寸支持配置：GameConfig.ui.dragHitSize；默认 110
         const hitSize = (GameConfig.ui && GameConfig.ui.dragHitSize) ? GameConfig.ui.dragHitSize : 110; // 命中区域边长（像素）
-        const halfHit = hitSize / 2;
-        this.container.setSize(hitSize, hitSize);
-        this.container.setInteractive(
-            new Phaser.Geom.Rectangle(-halfHit, -halfHit, hitSize, hitSize),
-            Phaser.Geom.Rectangle.Contains
-        );
+        // 使用一个透明矩形作为命中与拖拽手柄，避免容器命中区域在不同平台/坐标系下出现偏移
+        this.hitBox = this.scene.add.rectangle(0, 0, hitSize, hitSize, 0x000000, 0);
+        this.hitBox.setOrigin(0.5);
+        this.hitBox.setInteractive({ useHandCursor: true });
+        // 默认置于格子之上，防止被格子命中区域遮挡导致右侧无法拖拽
+        this.container.setDepth(10);
         
         // 英雄卡片背景（使用品级颜色）
         const rarityColor = GameConfig.rarity[this.rarity].color;
@@ -97,14 +96,14 @@ class Hero {
         starBg.fillStyle(0x1f2a44, 0.7);
         starBg.fillRoundedRect(-starBgW / 2, -28 - starBgH + starPadding, starBgW, starBgH, 4);
         
-        // 添加到容器
-        this.container.add([this.bg, this.heroImage, starBg, this.starText, this.hpBarBg, this.hpBar]);
+        // 添加到容器（将透明命中矩形放到最底层）
+        this.container.add([this.hitBox, this.bg, this.heroImage, starBg, this.starText, this.hpBarBg, this.hpBar]);
         
-        // 设置交互：使用容器作为可拖拽对象
-        this.scene.input.setDraggable(this.container);
+        // 设置交互：使用透明命中矩形作为可拖拽对象
+        this.scene.input.setDraggable(this.hitBox);
         
-        // 保存引用
-        this.container.hero = this;
+        // 保存引用（拖拽事件里通过 gameObject.hero 取回 Hero 实例）
+        this.hitBox.hero = this;
     }
     
     /**

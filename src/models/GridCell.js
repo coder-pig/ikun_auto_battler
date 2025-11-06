@@ -42,6 +42,8 @@ class GridCell {
             0.8
         );
         this.bg.setStrokeStyle(2, 0x7f8c8d);
+        // 维持默认层级（0），可见性正常；英雄容器自身在更高层，拖拽不受影响
+        this.bg.setDepth(0);
         
         // 格子坐标文本（仅战斗区/调试使用；备战区不显示数字）
         if (this.type === 'battle') {
