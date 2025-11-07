@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>自走棋小游戏</title>
+    <link rel="icon" href="data:,">
     <style>
         body {
             margin: 0;
@@ -24,20 +25,76 @@
 </head>
 <body>
     <div id="game-container"></div>
-    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
-    <script src="src/config.js"></script>
-    <script src="src/models/Hero.js"></script>
-    <script src="src/models/Monster.js"></script>
-    <script src="src/models/GridCell.js"></script>
-    <script src="src/systems/BattleSystem.js"></script>
-    <script src="src/systems/ShopSystem.js"></script>
-    <script src="src/systems/DragSystem.js"></script>
-    <script src="src/systems/UISystem.js"></script>
-    <script src="src/systems/MergeSystem.js"></script>
-    <script src="src/systems/ArtifactSystem.js"></script>
-    <script src="src/systems/SkillSystem.js"></script>
-    <script src="src/scenes/GameScene.js"></script>
-    <script src="src/main.js"></script>
+    <script>
+        (function () {
+            // 动态顺序加载脚本，确保 Phaser 先加载成功
+            const phaserSources = [
+                'node_modules/phaser/dist/phaser.min.js',
+                'libs/phaser.min.js',
+                'https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js'
+            ];
+            const appScripts = [
+                'src/config.js',
+                'src/models/Hero.js',
+                'src/models/Monster.js',
+                'src/models/GridCell.js',
+                'src/systems/BattleSystem.js',
+                'src/systems/ShopSystem.js',
+                'src/systems/DragSystem.js',
+                'src/systems/UISystem.js',
+                'src/systems/MergeSystem.js',
+                'src/systems/ArtifactSystem.js',
+                'src/systems/SkillSystem.js',
+                'src/scenes/GameScene.js',
+                'src/main.js'
+            ];
+
+            function loadScript(src) {
+                return new Promise((resolve, reject) => {
+                    const s = document.createElement('script');
+                    s.src = src;
+                    s.onload = () => resolve(src);
+                    s.onerror = () => reject(new Error('Failed to load ' + src));
+                    document.head.appendChild(s);
+                });
+            }
+
+            async function loadPhaserWithFallback() {
+                for (const src of phaserSources) {
+                    try {
+                        await loadScript(src);
+                        if (window.Phaser) return src;
+                    } catch (e) {
+                        // ignore and try next
+                    }
+                }
+                throw new Error('Phaser 加载失败（node_modules / libs / CDN 都不可用）');
+            }
+
+            (async function () {
+                try {
+                    const from = await loadPhaserWithFallback();
+                    console.log('Phaser loaded from:', from);
+                    for (const s of appScripts) {
+                        await loadScript(s);
+                    }
+                } catch (e) {
+                    console.error(e);
+                    const tip = document.createElement('div');
+                    tip.style.position = 'fixed';
+                    tip.style.top = '10px';
+                    tip.style.left = '10px';
+                    tip.style.padding = '8px 12px';
+                    tip.style.background = '#c0392b';
+                    tip.style.color = '#fff';
+                    tip.style.zIndex = '9999';
+                    tip.style.borderRadius = '6px';
+                    tip.textContent = 'Phaser 加载失败：请执行 npm i phaser 或放置 libs/phaser.min.js';
+                    document.body.appendChild(tip);
+                }
+            })();
+        })();
+    </script>
 </body>
 </html>
 

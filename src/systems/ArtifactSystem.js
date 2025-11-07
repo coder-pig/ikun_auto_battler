@@ -171,10 +171,19 @@ class ArtifactSystem {
         bg.setStrokeStyle(4, 0xffd700);
         bg.setInteractive({ useHandCursor: true });
         
-        // 神器图标
-        const icon = this.scene.add.text(0, -80, artifact.icon, {
-            fontSize: '72px'
-        });
+        // 神器图标（优先使用图片，回退到 emoji）
+        const textureKey = GameConfig.getArtifactTextureKeyByName(artifact.name);
+        let icon;
+        if (textureKey && this.scene.textures.exists(textureKey)) {
+            // 使用图片
+            icon = this.scene.add.image(0, -80, textureKey);
+            icon.setDisplaySize(120, 120); // 设置显示尺寸
+        } else {
+            // 回退到 emoji
+            icon = this.scene.add.text(0, -80, artifact.icon, {
+                fontSize: '72px'
+            });
+        }
         icon.setOrigin(0.5);
         
         // 神器名称
@@ -264,12 +273,21 @@ class ArtifactSystem {
         
         // 显示已拥有的神器图标
         this.ownedArtifacts.forEach((artifact, index) => {
-            const icon = this.scene.add.text(
-                (index % 5) * 50,
-                Math.floor(index / 5) * 50,
-                artifact.icon,
-                { fontSize: '32px' }
-            );
+            const x = (index % 5) * 50;
+            const y = Math.floor(index / 5) * 50;
+            
+            // 神器图标（优先使用图片，回退到 emoji）
+            const textureKey = GameConfig.getArtifactTextureKeyByName(artifact.name);
+            let icon;
+            if (textureKey && this.scene.textures.exists(textureKey)) {
+                // 使用图片
+                icon = this.scene.add.image(x, y, textureKey);
+                icon.setDisplaySize(40, 40); // 设置较小的显示尺寸
+            } else {
+                // 回退到 emoji
+                icon = this.scene.add.text(x, y, artifact.icon, { fontSize: '32px' });
+            }
+            icon.setOrigin(0);
             icon.setInteractive({ useHandCursor: true });
             
             // 鼠标悬停显示神器信息

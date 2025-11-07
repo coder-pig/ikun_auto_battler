@@ -353,6 +353,97 @@ const GameConfig = {
      */
     getHeroTextureKeyByName(heroName) {
         return (this.heroImageMap && this.heroImageMap[heroName]) ? this.heroImageMap[heroName] : 'hero_default';
+    },
+
+    /**
+     * 怪物名称到贴图键名的映射（键名同文件名去掉扩展名）
+     * 说明：与 docs/怪物图片生成Prompt.md 中的素材文件名一一对应
+     */
+    monsterImageMap: {
+        // 普通小怪（1-5）
+        '山贼': 'monster_shanzei',
+        '野狼': 'monster_yelang',
+        '弓箭手': 'monster_gongjiangshou',
+
+        // Boss（第5关）
+        '巨型野猪王': 'monster_boss_yezhuking',
+
+        // 普通小怪（6-10）
+        '黄巾力士': 'monster_huangjinlishi',
+        '妖术师': 'monster_yaoshushi',
+        '盾兵': 'monster_dunbing',
+
+        // Boss（第10关）
+        '双头食人魔': 'monster_boss_shuangtoumo',
+
+        // 普通小怪（11-15）
+        '西凉铁骑': 'monster_xiliangtieqi',
+        '弩车': 'monster_nuche',
+        '狂战士': 'monster_kuangzhanshi',
+
+        // Boss（第15关）
+        '炎魔领主': 'monster_boss_yanmolingzhu',
+
+        // 普通小怪（16-20）
+        '虎豹骑': 'monster_hubaoqi',
+        '藤甲兵': 'monster_tengjiabing',
+        '毒师': 'monster_dushi',
+
+        // Boss（第20关）
+        '寒冰巨龙': 'monster_boss_hanbingjulong',
+
+        // 普通小怪（21-25）
+        '陷阵营': 'monster_xianzhengying',
+        '连弩手': 'monster_liannushou',
+        '符咒师': 'monster_fuzhoushi',
+
+        // Boss（第25关）
+        '暗影魔君': 'monster_boss_anyingmojun',
+
+        // 普通小怪（26-30）
+        '魔化士兵': 'monster_mohuashibing',
+        '亡灵弓手': 'monster_wanlinggongshou',
+        '暗影刺客': 'monster_anyingcike',
+        '巨盾兵': 'monster_judunbing',
+
+        // Boss（第30关）
+        '混沌魔神': 'monster_boss_hundunmoshen'
+    },
+
+    /**
+     * 获取怪物贴图键名
+     * @param {string} monsterName 怪物中文名（与 GameConfig.monsters 中 name 一致）
+     * @returns {string|null} 贴图键名（用于 this.add.image 的 key），未找到返回 null
+     */
+    getMonsterTextureKeyByName(monsterName) {
+        return (this.monsterImageMap && this.monsterImageMap[monsterName]) ? this.monsterImageMap[monsterName] : null;
+    },
+
+    /**
+     * 神器名称到贴图键名的映射（键名同文件名去掉扩展名）
+     * 说明：与 assets/images/artifacts 中的素材文件名一一对应
+     */
+    artifactImageMap: {
+        '虎啸龙吟': 'item_huxiaolongyin',
+        '倚天剑': 'item_yitianjian',
+        '方天画戟': 'item_fangtianhualji',
+        '青龙偃月刀': 'item_qinglongyanyuedao',
+        '七星刀': 'item_qixingdao',
+        '草船借箭': 'item_caochuanjianjian',
+        '借东风': 'item_jiedongfeng',
+        '单骑救主': 'item_danqijiuzhu',
+        '奇袭': 'item_qixi',
+        '天命': 'item_tianming',
+        '无双乱舞': 'item_wushuangluanwu'
+    },
+
+    /**
+     * 获取神器贴图键名
+     * @param {string} artifactName 神器中文名
+     * @returns {string|null} 贴图键名（用于 this.add.image 的 key），未找到返回 null
+     */
+    getArtifactTextureKeyByName(artifactName) {
+        return (this.artifactImageMap && this.artifactImageMap[artifactName]) ? this.artifactImageMap[artifactName] : null;
     }
 };
 

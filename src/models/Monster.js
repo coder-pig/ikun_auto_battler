@@ -47,31 +47,37 @@ class Monster {
         // 创建容器
         this.container = this.scene.add.container(x, y);
         
-        // 怪物身体（使用圆形表示）
-        this.body = this.scene.add.circle(0, 0, 30, this.data.color);
-        this.body.setStrokeStyle(3, 0xff0000);
-        
-        // 怪物名字
+        // 怪物名字（按需求不显示）
         this.nameText = this.scene.add.text(0, 0, this.name, {
             fontSize: '10px',
             fill: '#ffffff',
             fontFamily: 'Microsoft YaHei'
         });
         this.nameText.setOrigin(0.5);
+        this.nameText.setVisible(false);
         
         // 血条背景
         this.hpBarBg = this.scene.add.rectangle(0, 25, 50, 6, 0x000000);
         this.hpBar = this.scene.add.rectangle(0, 25, 50, 6, 0xff0000);
         this.hpBar.setOrigin(0.5);
         
-        // 怪物图标（使用emoji表示）
-        this.icon = this.scene.add.text(0, -5, '👾', {
-            fontSize: '24px'
-        });
-        this.icon.setOrigin(0.5);
-        
-        // 添加到容器
-        this.container.add([this.body, this.icon, this.nameText, this.hpBarBg, this.hpBar]);
+        // 使用怪物贴图（若存在）；否则回退到圆形+emoji
+        const texKey = GameConfig.getMonsterTextureKeyByName ? GameConfig.getMonsterTextureKeyByName(this.name) : null;
+        const hasTexture = texKey && this.scene.textures && this.scene.textures.exists(texKey);
+        if (hasTexture) {
+            // 使用美术贴图
+            this.sprite = this.scene.add.image(0, 0, texKey);
+            this.sprite.setOrigin(0.5);
+            this.sprite.setDisplaySize(60, 60);
+            this.container.add([this.sprite, this.hpBarBg, this.hpBar]);
+        } else {
+            // 回退：圆形+emoji
+            this.body = this.scene.add.circle(0, 0, 30, this.data.color);
+            this.body.setStrokeStyle(3, 0xff0000);
+            this.icon = this.scene.add.text(0, -5, '👾', { fontSize: '24px' });
+            this.icon.setOrigin(0.5);
+            this.container.add([this.body, this.icon, this.hpBarBg, this.hpBar]);
+        }
         
         // 保存引用
         this.container.monster = this;
@@ -123,7 +129,7 @@ class Monster {
             `-${Math.floor(damage)}`,
             {
                 fontSize: '16px',
-                fill: '#ffff00',
+                fill: '#ff0000',
                 fontWeight: 'bold'
             }
         );

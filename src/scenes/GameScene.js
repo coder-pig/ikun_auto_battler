@@ -29,6 +29,26 @@ class GameScene extends Phaser.Scene {
                 this.load.image(key, path);
             });
         }
+
+        // 批量预加载怪物图片（根据 GameConfig.monsterImageMap）
+        // 说明：键名与文件名保持一致（无扩展名）
+        if (GameConfig.monsterImageMap) {
+            const mKeys = new Set(Object.values(GameConfig.monsterImageMap));
+            mKeys.forEach((key) => {
+                const path = `assets/images/monsters/${key}.png`;
+                this.load.image(key, path);
+            });
+        }
+
+        // 批量预加载神器图片（根据 GameConfig.artifactImageMap）
+        // 说明：键名与文件名保持一致（无扩展名）
+        if (GameConfig.artifactImageMap) {
+            const aKeys = new Set(Object.values(GameConfig.artifactImageMap));
+            aKeys.forEach((key) => {
+                const path = `assets/images/artifacts/${key}.png`;
+                this.load.image(key, path);
+            });
+        }
     }
     
     /**
@@ -180,38 +200,59 @@ class GameScene extends Phaser.Scene {
         // 仅在准备阶段显示
         if (this.gameState.phase !== 'prep') return;
         
-        // 清理旧标记
+        // 清理旧预览
         this.clearMonsterPreview();
         this.monsterPreviewMarkers = [];
         
-        // 计算当回合怪物数量（与 BattleSystem 保持一致）
-        const baseCount = this.battleSystem ? this.battleSystem.config.monsterCount : GameConfig.battle.monsterCount;
-        const monsterCount = Math.min(
-            baseCount + Math.floor(this.gameState.round / 3),
-            GameConfig.battleArea.maxHeroes
-        );
-        
         const bounds = this.battleBounds;
+        const round = this.gameState.round;
+        const pool = (this.battleSystem && typeof this.battleSystem.getMonsterPool === 'function')
+            ? this.battleSystem.getMonsterPool()
+            : null;
         
-        for (let i = 0; i < monsterCount; i++) {
+        // 若取不到池，则不显示
+        if (!pool) return;
+        
+        // Boss关卡：显示单个Boss贴图
+        if (pool.isBoss) {
+            const texKey = GameConfig.getMonsterTextureKeyByName ? GameConfig.getMonsterTextureKeyByName(pool.data.name) : null;
+            if (texKey && this.textures && this.textures.exists(texKey)) {
+                const areaWidth = bounds.right - bounds.left;
+                const areaHeight = bounds.bottom - bounds.top;
+                const x = bounds.left + areaWidth * 0.7;
+                const y = bounds.top + areaHeight * 0.5;
+                const img = this.add.image(x, y, texKey);
+                img.setOrigin(0.5);
+                img.setDisplaySize(60, 60);
+                img.setDepth(10);
+                this.monsterPreviewMarkers.push(img);
+            }
+            return;
+        }
+        
+        // 普通关卡：随机数量与随机种类，直接显示怪物贴图
+        let countRange;
+        if (round <= 5) countRange = GameConfig.stageMonsterCount['1-5'];
+        else if (round <= 10) countRange = GameConfig.stageMonsterCount['6-10'];
+        else if (round <= 15) countRange = GameConfig.stageMonsterCount['11-15'];
+        else if (round <= 20) countRange = GameConfig.stageMonsterCount['16-20'];
+        else if (round <= 25) countRange = GameConfig.stageMonsterCount['21-25'];
+        else countRange = GameConfig.stageMonsterCount['26-30'];
+        const count = Phaser.Math.Between(countRange.min, countRange.max);
+        
+        for (let i = 0; i < count; i++) {
             const x = bounds.right - 100 - Math.random() * 100;
             const y = bounds.top + 50 + Math.random() * (bounds.bottom - bounds.top - 100);
-            
-            // 预览标记：半透明圆点 + 描边
-            const marker = this.add.circle(x, y, 10, 0xe74c3c, 0.35);
-            marker.setStrokeStyle(2, 0xe74c3c, 0.9);
-            marker.setDepth(10);
-            
-            // 轻微闪烁以提示
-            this.tweens.add({
-                targets: marker,
-                alpha: 0.2,
-                duration: 600,
-                yoyo: true,
-                repeat: -1
-            });
-            
-            this.monsterPreviewMarkers.push(marker);
+            const dataArr = pool.data || [];
+            const m = dataArr.length > 0 ? Phaser.Utils.Array.GetRandom(dataArr) : null;
+            const texKey = (m && GameConfig.getMonsterTextureKeyByName) ? GameConfig.getMonsterTextureKeyByName(m.name) : null;
+            if (texKey && this.textures && this.textures.exists(texKey)) {
+                const img = this.add.image(x, y, texKey);
+                img.setOrigin(0.5);
+                img.setDisplaySize(60, 60);
+                img.setDepth(10);
+                this.monsterPreviewMarkers.push(img);
+            }
         }
     }
     

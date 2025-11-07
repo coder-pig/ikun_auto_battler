@@ -333,7 +333,7 @@ Q-version cartoon style, game boss portrait, full body, complete character, mass
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，手持长剑，紫黑色魔化铠甲，红色眼睛发光，暗黑气息环绕，，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，手持长剑，紫黑色魔化铠甲，红色眼睛发光，暗黑气息环绕，干净背景
 ```
 
 **English Prompt:**
@@ -348,7 +348,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, h
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，骷髅外形，手持骨弓，破旧斗篷，绿色灵魂火焰，，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，骷髅外形，手持骨弓，破旧斗篷，绿色灵魂火焰，干净背景
 ```
 
 **English Prompt:**
@@ -363,7 +363,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, s
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，精瘦体型，双手持匕首，黑色紧身衣，半透明身躯，暗影环绕，，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，精瘦体型，双手持匕首，黑色紧身衣，半透明身躯，暗影环绕，干净背景
 ```
 
 **English Prompt:**
@@ -393,7 +393,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, b
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏终极Boss立绘，全身，完整身体，超巨大体型，多元素融合身躯，火焰冰霜雷电三种元素环绕，手持混沌巨剑，六只翅膀，毁灭光环，Boss光环，，干净背景
+Q版卡通风格，游戏终极Boss立绘，全身，完整身体，超巨大体型，多元素融合身躯，火焰冰霜雷电三种元素环绕，手持混沌巨剑，六只翅膀，毁灭光环，Boss光环，干净背景
 ```
 
 **English Prompt:**
