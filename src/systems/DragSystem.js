@@ -165,6 +165,10 @@ class DragSystem {
         // 拖拽中
         this.scene.input.on('drag', (pointer, gameObject, dragX, dragY) => {
             if (!gameObject.hero) return;
+            // 战斗阶段禁止拖拽跟随，直接忽略
+            if (this.scene.gameState.phase === 'battle') {
+                return;
+            }
             
             // 使用指针坐标，确保居中跟随，不受子对象原点影响
             gameObject.hero.setPosition(pointer.x, pointer.y);
@@ -175,6 +179,10 @@ class DragSystem {
         // 拖拽结束
         this.scene.input.on('dragend', (pointer, gameObject, dropped) => {
             if (!gameObject.hero) return;
+            // 战斗阶段不做任何位置变动处理
+            if (this.scene.gameState.phase === 'battle') {
+                return;
+            }
             
             const hero = gameObject.hero;
             
@@ -224,6 +232,10 @@ class DragSystem {
         // 放置到目标
         this.scene.input.on('drop', (pointer, gameObject, dropZone) => {
             if (!gameObject.hero) return;
+            // 战斗阶段禁止放置
+            if (this.scene.gameState.phase === 'battle') {
+                return;
+            }
             
             const hero = gameObject.hero;
             
@@ -248,12 +260,20 @@ class DragSystem {
         
         // 格子悬停效果
         this.scene.input.on('dragenter', (pointer, gameObject, dropZone) => {
+            // 战斗阶段不显示悬停高亮
+            if (this.scene.gameState.phase === 'battle') {
+                return;
+            }
             if (dropZone.gridCell && dropZone.gridCell.isEmpty()) {
                 dropZone.gridCell.highlight();
             }
         });
         
         this.scene.input.on('dragleave', (pointer, gameObject, dropZone) => {
+            // 战斗阶段不处理格子高亮
+            if (this.scene.gameState.phase === 'battle') {
+                return;
+            }
             if (dropZone.gridCell) {
                 dropZone.gridCell.unhighlight();
             }
