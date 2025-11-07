@@ -137,12 +137,16 @@ class BattleSystem {
     }
     
     /**
-     * 生成怪物（在战斗区右侧随机位置）
+     * 生成怪物（在战斗区内随机位置）
      */
     spawnMonsters() {
         const monsterInfo = this.getMonsterPool();
         const round = this.scene.gameState.round;
         const bounds = this.scene.battleBounds;
+        // 若存在准备阶段的预览位置，则优先使用，使战斗开始位置与预览一致
+        const previewPositions = Array.isArray(this.scene.monsterPreviewPositions)
+            ? this.scene.monsterPreviewPositions.slice()
+            : null;
         
         // Boss关卡
         if (monsterInfo.isBoss) {
@@ -151,18 +155,24 @@ class BattleSystem {
             // Boss生成在战斗区中央偏右（修正：使用right/left与bottom/top计算宽高）
             const areaWidth = bounds.right - bounds.left;
             const areaHeight = bounds.bottom - bounds.top;
-            const x = bounds.left + areaWidth * 0.7;
-            const y = bounds.top + areaHeight * 0.5;
+            let x = bounds.left + areaWidth * 0.7;
+            let y = bounds.top + areaHeight * 0.5;
+            if (previewPositions && previewPositions.length > 0) {
+                // 使用预览位置
+                const p = previewPositions[0];
+                x = Phaser.Math.Clamp(p.x, bounds.left + 30, bounds.right - 30);
+                y = Phaser.Math.Clamp(p.y, bounds.top + 30, bounds.bottom - 30);
+            }
             
             const boss = new Monster(this.scene, enhancedData, x, y);
             this.scene.monsters.push(boss);
             
-            // Boss生成动画
+            // Boss生成动画（使用可配置的放大倍数）
             boss.container.setScale(0);
             this.scene.tweens.add({
                 targets: boss.container,
-                scaleX: 1.5,
-                scaleY: 1.5,
+                scaleX: (GameConfig.rendering && GameConfig.rendering.bossScale) ? GameConfig.rendering.bossScale : 1.8,
+                scaleY: (GameConfig.rendering && GameConfig.rendering.bossScale) ? GameConfig.rendering.bossScale : 1.8,
                 duration: 800,
                 ease: 'Back.easeOut'
             });
@@ -170,20 +180,28 @@ class BattleSystem {
             // 显示Boss提示
             this.showBossWarning(enhancedData.name);
         } else {
-            // 普通关卡 - 根据关卡段确定怪物数量
+            // 普通关卡 - 根据关卡段确定怪物数量（若有预览位置则以预览数量为准）
             const countConfig = this.getMonsterCountConfig(round);
-            const monsterCount = Phaser.Math.Between(countConfig.min, countConfig.max);
+            const monsterCount = (previewPositions && previewPositions.length > 0)
+                ? previewPositions.length
+                : Phaser.Math.Between(countConfig.min, countConfig.max);
             
             for (let i = 0; i < monsterCount; i++) {
                 // 随机选择怪物
                 const monsterData = Phaser.Utils.Array.GetRandom(monsterInfo.data);
                 const enhancedData = this.enhanceMonster(monsterData);
                 
-                // 在战斗区右侧随机生成怪物（避免与现有怪物重叠）
-                const minDist = (GameConfig.crowd && GameConfig.crowd.separationRadius ? GameConfig.crowd.separationRadius * 2 : 56);
-                const spawnPos = this.getNonOverlappingMonsterSpawn(bounds, minDist, 24);
-                const x = spawnPos.x;
-                const y = spawnPos.y;
+                // 使用预览位置；若无预览则在战斗区内随机生成（避免与现有怪物重叠）
+                let x, y;
+                if (previewPositions && previewPositions[i]) {
+                    x = Phaser.Math.Clamp(previewPositions[i].x, bounds.left + 30, bounds.right - 30);
+                    y = Phaser.Math.Clamp(previewPositions[i].y, bounds.top + 30, bounds.bottom - 30);
+                } else {
+                    const minDist = (GameConfig.crowd && GameConfig.crowd.separationRadius ? GameConfig.crowd.separationRadius * 3 : 84);
+                    const spawnPos = this.getNonOverlappingMonsterSpawn(bounds, minDist, 24);
+                    x = spawnPos.x;
+                    y = spawnPos.y;
+                }
                 
                 const monster = new Monster(this.scene, enhancedData, x, y);
                 this.scene.monsters.push(monster);
@@ -200,6 +218,11 @@ class BattleSystem {
                 });
             }
         }
+
+        // 使用完预览位置后立即清空，避免跨回合残留
+        if (this.scene.monsterPreviewPositions && Array.isArray(this.scene.monsterPreviewPositions)) {
+            this.scene.monsterPreviewPositions = [];
+        }
     }
 
     /**
@@ -209,20 +232,21 @@ class BattleSystem {
      * @param {number} maxAttempts - 最大随机尝试次数
      * @returns {{x:number, y:number}} 可用的出生坐标
      */
-    getNonOverlappingMonsterSpawn(bounds, minDistance = 56, maxAttempts = 20) {
+    getNonOverlappingMonsterSpawn(bounds, minDistance = 84, maxAttempts = 20) {
         const margin = 30; // 与边界的安全间距
-        const bandRight = bounds.right - 100; // 原逻辑的右侧生成带
-        const bandLeft = Math.max(bounds.left + margin, bandRight - 100);
-        const bandTop = bounds.top + 50;
-        const bandBottom = bounds.bottom - 50;
+        // 全战斗区域均匀采样（去除原先“右侧带”偏置）
+        const areaLeft = bounds.left + margin;
+        const areaRight = bounds.right - margin;
+        const areaTop = bounds.top + margin;
+        const areaBottom = bounds.bottom - margin;
         const minDist2 = minDistance * minDistance;
 
         let best = null;
         let bestScore = -Infinity;
 
         for (let attempt = 0; attempt < maxAttempts; attempt++) {
-            const x = bandLeft + Math.random() * (bandRight - bandLeft);
-            const y = bandTop + Math.random() * (bandBottom - bandTop);
+            const x = areaLeft + Math.random() * (areaRight - areaLeft);
+            const y = areaTop + Math.random() * (areaBottom - areaTop);
 
             // 与现有怪物保持最小间距
             let ok = true;
@@ -253,11 +277,11 @@ class BattleSystem {
             };
         }
 
-        // 理论不会到这，兜底放中心偏右
+        // 理论不会到这，兜底放战斗区中心
         const areaWidth = bounds.right - bounds.left;
         const areaHeight = bounds.bottom - bounds.top;
         return {
-            x: bounds.left + areaWidth * 0.7,
+            x: bounds.left + areaWidth * 0.5,
             y: bounds.top + areaHeight * 0.5
         };
     }

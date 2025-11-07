@@ -254,7 +254,9 @@ const GameConfig = {
 
     // 渲染配置与人群行为（避免单位遮挡与重叠）
     rendering: {
-        depthSortByY: true // 按 y 值排序渲染层级
+        depthSortByY: true, // 按 y 值排序渲染层级
+        // Boss显示缩放（相对于普通怪物），用于增强压迫感
+        bossScale: 1.9
     },
 
     // UI 配置（头像尺寸与战斗区缩放）

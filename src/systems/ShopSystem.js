@@ -337,10 +337,7 @@ class ShopSystem {
         emptyCell.occupy(hero);
         this.scene.prepHeroes.push(hero);
 
-        // 处于准备阶段时，为新英雄开启待机缩放动画
-        if (this.scene.gameState.phase === 'prep' && typeof this.scene.startPrepIdleForHero === 'function') {
-            this.scene.startPrepIdleForHero(hero);
-        }
+        // 备战区的英雄卡片不需要呼吸效果：不启用待机缩放动画
         
         // 移除卡片（已购买）
         this.scene.tweens.add({

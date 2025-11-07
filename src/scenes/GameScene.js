@@ -206,6 +206,9 @@ class GameScene extends Phaser.Scene {
         // 清理旧预览
         this.clearMonsterPreview();
         this.monsterPreviewMarkers = [];
+        // 预览位置数组：用于与战斗阶段生成位置保持一致
+        this.monsterPreviewPositions = [];
+        const previewPositions = [];
         
         const bounds = this.battleBounds;
         const round = this.gameState.round;
@@ -229,6 +232,8 @@ class GameScene extends Phaser.Scene {
                 img.setDisplaySize(60, 60);
                 img.setDepth(10);
                 this.monsterPreviewMarkers.push(img);
+                // 保存Boss预览位置
+                this.monsterPreviewPositions.push({ x, y });
                 // 预览标记加入待机动画
                 if (typeof this.startPrepIdleForMarker === 'function') {
                     this.startPrepIdleForMarker(img);
@@ -237,7 +242,7 @@ class GameScene extends Phaser.Scene {
             return;
         }
         
-        // 普通关卡：随机数量与随机种类，直接显示怪物贴图
+        // 普通关卡：随机数量与随机种类，位置与战斗时逻辑一致（全区域均匀采样 + 最小间距）
         let countRange;
         if (round <= 5) countRange = GameConfig.stageMonsterCount['1-5'];
         else if (round <= 10) countRange = GameConfig.stageMonsterCount['6-10'];
@@ -246,10 +251,12 @@ class GameScene extends Phaser.Scene {
         else if (round <= 25) countRange = GameConfig.stageMonsterCount['21-25'];
         else countRange = GameConfig.stageMonsterCount['26-30'];
         const count = Phaser.Math.Between(countRange.min, countRange.max);
+        const minDist = (GameConfig.crowd && GameConfig.crowd.separationRadius ? GameConfig.crowd.separationRadius * 3 : 84);
         
         for (let i = 0; i < count; i++) {
-            const x = bounds.right - 100 - Math.random() * 100;
-            const y = bounds.top + 50 + Math.random() * (bounds.bottom - bounds.top - 100);
+            const pos = this.getUniformNonOverlapPreviewPos(bounds, minDist, 24, previewPositions);
+            const x = pos.x;
+            const y = pos.y;
             const dataArr = pool.data || [];
             const m = dataArr.length > 0 ? Phaser.Utils.Array.GetRandom(dataArr) : null;
             const texKey = (m && GameConfig.getMonsterTextureKeyByName) ? GameConfig.getMonsterTextureKeyByName(m.name) : null;
@@ -259,12 +266,90 @@ class GameScene extends Phaser.Scene {
                 img.setDisplaySize(60, 60);
                 img.setDepth(10);
                 this.monsterPreviewMarkers.push(img);
+                previewPositions.push({ x, y });
+                // 累计保存普通关预览位置
+                this.monsterPreviewPositions.push({ x, y });
                 // 预览标记加入待机动画
                 if (typeof this.startPrepIdleForMarker === 'function') {
                     this.startPrepIdleForMarker(img);
                 }
             }
         }
+        // 兼容：将局部数组赋值给场景属性，便于调试
+        this.monsterPreviewPositions = previewPositions.slice();
+    }
+
+    /**
+     * 计算预览用的怪物出生点（均匀采样 + 最小间距）
+     * 与战斗阶段的出生逻辑保持一致，避免预览与实际不符
+     * @param {Object} bounds - 战斗区域边界，包含 left/right/top/bottom
+     * @param {number} minDistance - 与其它标记/怪物的最小间距（像素）
+     * @param {number} maxAttempts - 最大随机尝试次数
+     * @param {Array<{x:number,y:number}>} extraPoints - 预览中已选点集合，用于相互分离
+     * @returns {{x:number, y:number}} 可用的出生坐标
+     */
+    getUniformNonOverlapPreviewPos(bounds, minDistance = 84, maxAttempts = 20, extraPoints = []) {
+        const margin = 30; // 与边界的安全间距
+        const areaLeft = bounds.left + margin;
+        const areaRight = bounds.right - margin;
+        const areaTop = bounds.top + margin;
+        const areaBottom = bounds.bottom - margin;
+        const minDist2 = minDistance * minDistance;
+
+        let best = null;
+        let bestScore = -Infinity;
+
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+            const x = areaLeft + Math.random() * (areaRight - areaLeft);
+            const y = areaTop + Math.random() * (areaBottom - areaTop);
+
+            // 与当前场上怪物保持最小间距（若存在）
+            let ok = true;
+            let nearest2 = Infinity;
+            if (Array.isArray(this.monsters)) {
+                for (const m of this.monsters) {
+                    if (!m || !m.isAlive || !m.container) continue;
+                    const dx = x - m.container.x;
+                    const dy = y - m.container.y;
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 < minDist2) { ok = false; break; }
+                    if (d2 < nearest2) nearest2 = d2;
+                }
+            }
+
+            // 与已选预览点保持最小间距
+            if (ok && Array.isArray(extraPoints)) {
+                for (const p of extraPoints) {
+                    const dx = x - p.x;
+                    const dy = y - p.y;
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 < minDist2) { ok = false; break; }
+                    if (d2 < nearest2) nearest2 = d2;
+                }
+            }
+
+            const score = ok ? (nearest2 === Infinity ? 1e9 : nearest2) : -1;
+            if (score > bestScore) {
+                bestScore = score;
+                best = { x, y };
+                if (ok) break;
+            }
+        }
+
+        if (best) {
+            return {
+                x: Phaser.Math.Clamp(best.x, bounds.left + margin, bounds.right - margin),
+                y: Phaser.Math.Clamp(best.y, bounds.top + margin, bounds.bottom - margin)
+            };
+        }
+
+        // 兜底：战斗区中心
+        const areaWidth = bounds.right - bounds.left;
+        const areaHeight = bounds.bottom - bounds.top;
+        return {
+            x: bounds.left + areaWidth * 0.5,
+            y: bounds.top + areaHeight * 0.5
+        };
     }
     
     /**
@@ -514,8 +599,8 @@ GameScene.prototype.startPrepIdleAnimations = function () {
     if (!this._prepHeroTargets) this._prepHeroTargets = new Set();
     if (!this._prepPreviewTargets) this._prepPreviewTargets = new Set();
 
-    // 英雄（备战区与战斗区中处于准备阶段的单位都做待机动画）
-    const allHeroes = Array.from(new Set([...(this.prepHeroes || []), ...(this.battleHeroes || [])]));
+    // 英雄（仅战斗区中的单位在准备阶段做待机动画；备战区不需要呼吸效果）
+    const allHeroes = Array.from(new Set([...(this.battleHeroes || [])]));
     allHeroes.forEach(h => this.startPrepIdleForHero && this.startPrepIdleForHero(h));
 
     // 已创建的怪物预览标记
@@ -529,6 +614,8 @@ GameScene.prototype.startPrepIdleAnimations = function () {
 GameScene.prototype.startPrepIdleForHero = function (hero) {
     if (!hero || !hero.container || this.gameState.phase !== 'prep') return;
     if (!this._prepHeroTargets) this._prepHeroTargets = new Set();
+    // 若为备战区英雄，则跳过呼吸动画
+    if (Array.isArray(this.prepHeroes) && this.prepHeroes.includes(hero)) return;
     const target = hero.container;
     if (this._prepHeroTargets.has(target)) return; // 避免重复添加
 

@@ -317,6 +317,10 @@ class DragSystem {
         }
         // 备战区恢复正常缩放
         hero.container.setScale(1);
+        // 停止并移除备战区英雄的呼吸动画
+        if (this.scene && this.scene.tweens) {
+            this.scene.tweens.killTweensOf(hero.container);
+        }
         
         // 从战斗区数组移除，确保计数更新
         const battleIdx = this.scene.battleHeroes.indexOf(hero);
@@ -340,10 +344,7 @@ class DragSystem {
             this.scene.mergeSystem.checkAndMerge();
         }
 
-        // 备战阶段：为放入格子的英雄开启待机缩放动画
-        if (this.scene.gameState.phase === 'prep' && typeof this.scene.startPrepIdleForHero === 'function') {
-            this.scene.startPrepIdleForHero(hero);
-        }
+        // 备战区的英雄卡片不需要呼吸效果，不开启待机缩放动画
     }
 
     /**
