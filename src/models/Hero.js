@@ -266,9 +266,14 @@ class Hero {
      */
     shootProjectile(target) {
         // 使用一个小圆点作为弹道；也可替换为纹理/图片
-        const colorMap = { archer: 0xffff66, mage: 0xcc99ff, healer: 0x99ffcc };
+        const colorMap = { archer: 0x00ff66, mage: 0xbf00ff, healer: 0x00ffcc };
+        const radiusMap = { archer: 6, mage: 6, healer: 5 };
         const projColor = colorMap[this.class] || 0xffffff;
-        const projectile = this.scene.add.circle(this.container.x, this.container.y, 4, projColor);
+        const projRadius = radiusMap[this.class] || 6;
+        const projectile = this.scene.add.circle(this.container.x, this.container.y, projRadius, projColor);
+        projectile.setStrokeStyle(3, 0x000000, 0.9);
+        projectile.setBlendMode(Phaser.BlendModes.ADD);
+        projectile.setDepth(1000);
         
         // 弹道速度（像素/秒）
         const speed = 400;
