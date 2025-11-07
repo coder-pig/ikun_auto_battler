@@ -179,14 +179,16 @@ const GameConfig = {
         normal_1_5: [
             { id: 1, name: '山贼', hp: 200, attack: 10, attackSpeed: 1.0, gold: 2, exp: 1, color: 0x8B4513, isBoss: false },
             { id: 2, name: '野狼', hp: 150, attack: 15, attackSpeed: 1.3, gold: 2, exp: 1, color: 0x696969, isBoss: false },
-            { id: 3, name: '弓箭手', hp: 120, attack: 12, attackSpeed: 1.1, gold: 2, exp: 1, color: 0x2F4F4F, isBoss: false }
+            // 远程：基础射程倍数为4（与射手一致），开启投射物
+            { id: 3, name: '弓箭手', hp: 120, attack: 12, attackSpeed: 1.1, gold: 2, exp: 1, color: 0x2F4F4F, isBoss: false, ranged: true, range: 4 }
         ],
         boss_5: { id: 101, name: '巨型野猪王', hp: 1500, attack: 30, attackSpeed: 0.9, gold: 12, exp: 5, color: 0xFF4500, isBoss: true },
         
         // 第6-10关：进阶阶段
         normal_6_10: [
             { id: 4, name: '黄巾力士', hp: 400, attack: 20, attackSpeed: 0.9, gold: 3, exp: 2, color: 0xFFD700, isBoss: false },
-            { id: 5, name: '妖术师', hp: 250, attack: 18, attackSpeed: 1.2, gold: 3, exp: 2, color: 0x9370DB, isBoss: false },
+            // 远程：法系远程，射程倍数3
+            { id: 5, name: '妖术师', hp: 250, attack: 18, attackSpeed: 1.2, gold: 3, exp: 2, color: 0x9370DB, isBoss: false, ranged: true, range: 3 },
             { id: 6, name: '盾兵', hp: 500, attack: 15, attackSpeed: 0.8, gold: 3, exp: 2, color: 0x708090, isBoss: false }
         ],
         boss_10: { id: 102, name: '双头食人魔', hp: 3500, attack: 45, attackSpeed: 1.0, gold: 15, exp: 8, color: 0x8B0000, isBoss: true },
@@ -194,7 +196,8 @@ const GameConfig = {
         // 第11-15关：精英阶段
         normal_11_15: [
             { id: 7, name: '西凉铁骑', hp: 600, attack: 35, attackSpeed: 1.1, gold: 4, exp: 3, color: 0x8B4500, isBoss: false },
-            { id: 8, name: '弩车', hp: 400, attack: 40, attackSpeed: 0.9, gold: 4, exp: 3, color: 0x2F4F2F, isBoss: false },
+            // 远程：攻城器械，射程倍数4
+            { id: 8, name: '弩车', hp: 400, attack: 40, attackSpeed: 0.9, gold: 4, exp: 3, color: 0x2F4F2F, isBoss: false, ranged: true, range: 4 },
             { id: 9, name: '狂战士', hp: 550, attack: 45, attackSpeed: 1.2, gold: 4, exp: 3, color: 0xDC143C, isBoss: false }
         ],
         boss_15: { id: 103, name: '炎魔领主', hp: 7000, attack: 75, attackSpeed: 1.1, gold: 18, exp: 12, color: 0xFF0000, isBoss: true },
@@ -203,22 +206,26 @@ const GameConfig = {
         normal_16_20: [
             { id: 10, name: '虎豹骑', hp: 800, attack: 50, attackSpeed: 1.3, gold: 5, exp: 4, color: 0xFF8C00, isBoss: false },
             { id: 11, name: '藤甲兵', hp: 1000, attack: 30, attackSpeed: 0.7, gold: 5, exp: 4, color: 0x228B22, isBoss: false },
-            { id: 12, name: '毒师', hp: 500, attack: 35, attackSpeed: 1.1, gold: 5, exp: 4, color: 0x9932CC, isBoss: false }
+            // 远程：施毒者，射程倍数3
+            { id: 12, name: '毒师', hp: 500, attack: 35, attackSpeed: 1.1, gold: 5, exp: 4, color: 0x9932CC, isBoss: false, ranged: true, range: 3 }
         ],
         boss_20: { id: 104, name: '寒冰巨龙', hp: 10000, attack: 90, attackSpeed: 1.0, gold: 22, exp: 15, color: 0x4169E1, isBoss: true },
         
         // 第21-25关：噩梦阶段
         normal_21_25: [
             { id: 13, name: '陷阵营', hp: 1200, attack: 65, attackSpeed: 1.2, gold: 6, exp: 5, color: 0x800000, isBoss: false },
-            { id: 14, name: '连弩手', hp: 700, attack: 50, attackSpeed: 1.5, gold: 6, exp: 5, color: 0x556B2F, isBoss: false },
-            { id: 15, name: '符咒师', hp: 600, attack: 45, attackSpeed: 1.3, gold: 6, exp: 5, color: 0x8B008B, isBoss: false }
+            // 远程：射手高攻速，射程倍数4
+            { id: 14, name: '连弩手', hp: 700, attack: 50, attackSpeed: 1.5, gold: 6, exp: 5, color: 0x556B2F, isBoss: false, ranged: true, range: 4 },
+            // 远程：法术师，射程倍数3
+            { id: 15, name: '符咒师', hp: 600, attack: 45, attackSpeed: 1.3, gold: 6, exp: 5, color: 0x8B008B, isBoss: false, ranged: true, range: 3 }
         ],
         boss_25: { id: 105, name: '暗影魔君', hp: 12000, attack: 100, attackSpeed: 1.2, gold: 25, exp: 20, color: 0x191970, isBoss: true },
         
         // 第26-30关：地狱阶段
         normal_26_30: [
             { id: 16, name: '魔化士兵', hp: 1500, attack: 80, attackSpeed: 1.1, gold: 8, exp: 6, color: 0x4B0082, isBoss: false },
-            { id: 17, name: '亡灵弓手', hp: 1000, attack: 70, attackSpeed: 1.4, gold: 8, exp: 6, color: 0x2F4F4F, isBoss: false },
+            // 远程：高伤弓手，射程倍数4
+            { id: 17, name: '亡灵弓手', hp: 1000, attack: 70, attackSpeed: 1.4, gold: 8, exp: 6, color: 0x2F4F4F, isBoss: false, ranged: true, range: 4 },
             { id: 18, name: '暗影刺客', hp: 800, attack: 120, attackSpeed: 1.6, gold: 8, exp: 6, color: 0x000000, isBoss: false },
             { id: 19, name: '巨盾兵', hp: 2000, attack: 40, attackSpeed: 0.6, gold: 8, exp: 6, color: 0xA9A9A9, isBoss: false }
         ],

@@ -156,11 +156,16 @@ class Monster {
         const attackCooldown = 1000 / this.attackSpeed;
         
         if (currentTime - this.lastAttackTime >= attackCooldown) {
-            target.takeDamage(this.attack);
-            this.lastAttackTime = currentTime;
-            
-            // 攻击动画
-            this.playAttackAnimation();
+            // 远程与近战分流：远程发射投射物，近战直接伤害
+            if (this.data && this.data.ranged) {
+                this.fireProjectile(target, this.attack);
+                this.lastAttackTime = currentTime;
+                this.playAttackAnimation();
+            } else {
+                target.takeDamage(this.attack);
+                this.lastAttackTime = currentTime;
+                this.playAttackAnimation();
+            }
         }
     }
     
@@ -174,6 +179,42 @@ class Monster {
             scaleY: 1.3,
             duration: 150,
             yoyo: true
+        });
+    }
+
+    /**
+     * 发射投射物（用于远程怪物）
+     * @param {Hero} target - 目标英雄
+     * @param {number} damage - 伤害值
+     */
+    fireProjectile(target, damage) {
+        // 投射物外观：小圆点，颜色取怪物主色
+        const startX = this.container.x;
+        const startY = this.container.y;
+        const endX = target.container.x;
+        const endY = target.container.y;
+
+        const projectile = this.scene.add.circle(startX, startY, 6, this.data && this.data.color ? this.data.color : 0xffffff);
+
+        // 根据距离计算飞行时间（像素/秒）
+        const dx = endX - startX;
+        const dy = endY - startY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const speed = 600; // 怪物投射物速度（像素/秒）
+        const duration = Math.max(120, Math.floor((distance / speed) * 1000));
+
+        this.scene.tweens.add({
+            targets: projectile,
+            x: endX,
+            y: endY,
+            duration,
+            onComplete: () => {
+                // 命中时检查目标是否还存活
+                if (target && target.isAlive) {
+                    target.takeDamage(damage);
+                }
+                projectile.destroy();
+            }
         });
     }
     

@@ -179,9 +179,11 @@ class BattleSystem {
                 const monsterData = Phaser.Utils.Array.GetRandom(monsterInfo.data);
                 const enhancedData = this.enhanceMonster(monsterData);
                 
-                // 在战斗区右侧随机生成怪物
-                const x = bounds.right - 100 - Math.random() * 100;
-                const y = bounds.top + 50 + Math.random() * (bounds.bottom - bounds.top - 100);
+                // 在战斗区右侧随机生成怪物（避免与现有怪物重叠）
+                const minDist = (GameConfig.crowd && GameConfig.crowd.separationRadius ? GameConfig.crowd.separationRadius * 2 : 56);
+                const spawnPos = this.getNonOverlappingMonsterSpawn(bounds, minDist, 24);
+                const x = spawnPos.x;
+                const y = spawnPos.y;
                 
                 const monster = new Monster(this.scene, enhancedData, x, y);
                 this.scene.monsters.push(monster);
@@ -198,6 +200,66 @@ class BattleSystem {
                 });
             }
         }
+    }
+
+    /**
+     * 计算一个不与现有怪物重叠的出生点（多次尝试）
+     * @param {Object} bounds - 战斗区域边界，包含 left/right/top/bottom
+     * @param {number} minDistance - 与其它怪物的最小间距（像素）
+     * @param {number} maxAttempts - 最大随机尝试次数
+     * @returns {{x:number, y:number}} 可用的出生坐标
+     */
+    getNonOverlappingMonsterSpawn(bounds, minDistance = 56, maxAttempts = 20) {
+        const margin = 30; // 与边界的安全间距
+        const bandRight = bounds.right - 100; // 原逻辑的右侧生成带
+        const bandLeft = Math.max(bounds.left + margin, bandRight - 100);
+        const bandTop = bounds.top + 50;
+        const bandBottom = bounds.bottom - 50;
+        const minDist2 = minDistance * minDistance;
+
+        let best = null;
+        let bestScore = -Infinity;
+
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+            const x = bandLeft + Math.random() * (bandRight - bandLeft);
+            const y = bandTop + Math.random() * (bandBottom - bandTop);
+
+            // 与现有怪物保持最小间距
+            let ok = true;
+            let nearest2 = Infinity;
+            for (const m of this.scene.monsters) {
+                if (!m || !m.isAlive || !m.container) continue;
+                const dx = x - m.container.x;
+                const dy = y - m.container.y;
+                const d2 = dx * dx + dy * dy;
+                if (d2 < minDist2) { ok = false; break; }
+                if (d2 < nearest2) nearest2 = d2;
+            }
+
+            // 记录最好的候选（离最近怪越远越好）
+            const score = ok ? (nearest2 === Infinity ? 1e9 : nearest2) : -1;
+            if (score > bestScore) {
+                bestScore = score;
+                best = { x, y };
+                if (ok) break; // 找到满足条件的立即返回
+            }
+        }
+
+        // 若多次尝试仍失败，则退而求其次使用当前最佳候选
+        if (best) {
+            return {
+                x: Phaser.Math.Clamp(best.x, bounds.left + margin, bounds.right - margin),
+                y: Phaser.Math.Clamp(best.y, bounds.top + margin, bounds.bottom - margin)
+            };
+        }
+
+        // 理论不会到这，兜底放中心偏右
+        const areaWidth = bounds.right - bounds.left;
+        const areaHeight = bounds.bottom - bounds.top;
+        return {
+            x: bounds.left + areaWidth * 0.7,
+            y: bounds.top + areaHeight * 0.5
+        };
     }
     
     /**
@@ -385,8 +447,13 @@ class BattleSystem {
                     target.container.y
                 );
                 
+                // 根据怪物射程（像素）计算有效攻击距离：基础像素 * 怪物range倍数（默认1）
+                const baseRange = this.config.attackRange;
+                const multiplier = Math.max(1, (monster.data && monster.data.range) || 1);
+                const monsterAttackRange = baseRange * multiplier;
+
                 // 如果距离大于攻击范围，移动靠近
-                if (distance > this.config.attackRange) {
+                if (distance > monsterAttackRange) {
                     this.moveTowards(monster, target, deltaSeconds);
                 } else {
                     // 在攻击范围内，攻击目标
