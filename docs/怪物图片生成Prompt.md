@@ -23,7 +23,7 @@
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，粗壮体型，手持木棍，破旧布衣，凶恶表情，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，粗壮体型，手持木棍，破旧布衣，凶恶表情，，干净背景
 ```
 
 **English Prompt:**
@@ -38,7 +38,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, b
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，灰色毛发，四足站立，锋利爪牙，凶猛姿态，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，灰色毛发，四足站立，锋利爪牙，凶猛姿态，，干净背景
 ```
 
 **English Prompt:**
@@ -53,7 +53,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, g
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，瘦弱体型，手持简易弓箭，褐色皮甲，瞄准姿态，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，瘦弱体型，手持简易弓箭，褐色皮甲，瞄准姿态，，干净背景
 ```
 
 **English Prompt:**
@@ -68,7 +68,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, l
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏Boss立绘，全身，完整身体，巨大体型，野猪外形，锋利獠牙，红色眼睛，厚重皮毛，冲锋姿态，Boss光环，游戏卡牌风格，干净背景
+Q版卡通风格，游戏Boss立绘，全身，完整身体，巨大体型，野猪外形，锋利獠牙，红色眼睛，厚重皮毛，冲锋姿态，Boss光环，，干净背景
 ```
 
 **English Prompt:**
@@ -85,7 +85,7 @@ Q-version cartoon style, game boss portrait, full body, complete character, mass
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，肌肉发达，黄色头巾，手持大锤，黄色布甲，防御姿态，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，肌肉发达，黄色头巾，手持大锤，黄色布甲，防御姿态，，干净背景
 ```
 
 **English Prompt:**
@@ -100,7 +100,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, m
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，瘦弱体型，手持魔法杖，紫色长袍，神秘符文环绕，施法姿态，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，瘦弱体型，手持魔法杖，紫色长袍，神秘符文环绕，施法姿态，，干净背景
 ```
 
 **English Prompt:**
@@ -115,7 +115,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, t
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，稳重体型，手持巨型盾牌和短剑，灰色重甲，防御姿态，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，稳重体型，手持巨型盾牌和短剑，灰色重甲，防御姿态，，干净背景
 ```
 
 **English Prompt:**
@@ -130,7 +130,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, s
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏Boss立绘，全身，完整身体，巨大体型，两个头颅，绿色皮肤，手持巨型骨棒，破旧兽皮，凶残姿态，Boss光环，游戏卡牌风格，干净背景
+Q版卡通风格，游戏Boss立绘，全身，完整身体，巨大体型，两个头颅，绿色皮肤，手持巨型骨棒，破旧兽皮，凶残姿态，Boss光环，，干净背景
 ```
 
 **English Prompt:**
@@ -147,7 +147,7 @@ Q-version cartoon style, game boss portrait, full body, complete character, mass
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，骑马战士，手持长枪，黑色铠甲，冲锋姿态，战马奔腾，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，骑马战士，手持长枪，黑色铠甲，冲锋姿态，战马奔腾，，干净背景
 ```
 
 **English Prompt:**
@@ -162,7 +162,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, m
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，木制弩车，巨型弩弓，箭矢装填，机械装置，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，木制弩车，巨型弩弓，箭矢装填，机械装置，干净背景
 ```
 
 **English Prompt:**
@@ -177,7 +177,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, w
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，肌肉发达，双手持战斧，半裸上身，红色战纹，狂暴姿态，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，肌肉发达，双手持战斧，半裸上身，红色战纹，狂暴姿态，干净背景
 ```
 
 **English Prompt:**
@@ -192,7 +192,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, m
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏Boss立绘，全身，完整身体，巨大体型，火焰身躯，燃烧双角，手持火焰巨剑，岩浆纹路，火焰环绕，Boss光环，游戏卡牌风格，干净背景
+Q版卡通风格，游戏Boss立绘，全身，完整身体，巨大体型，火焰身躯，燃烧双角，手持火焰巨剑，岩浆纹路，火焰环绕，Boss光环，，干净背景
 ```
 
 **English Prompt:**
@@ -209,7 +209,7 @@ Q-version cartoon style, game boss portrait, full body, complete character, mass
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，骑虎战士，手持弯刀，金色铠甲，凶猛姿态，战虎咆哮，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，骑虎战士，手持弯刀，金色铠甲，凶猛姿态，战虎咆哮，干净背景
 ```
 
 **English Prompt:**
@@ -224,7 +224,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, t
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，手持长矛和盾牌，绿色藤甲，厚重防护，防御姿态，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，手持长矛和盾牌，绿色藤甲，厚重防护，防御姿态，干净背景
 ```
 
 **English Prompt:**
@@ -239,7 +239,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, h
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，瘦弱体型，手持毒瓶，紫色长袍，毒雾环绕，阴险姿态，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，瘦弱体型，手持毒瓶，紫色长袍，毒雾环绕，阴险姿态，干净背景
 ```
 
 **English Prompt:**
@@ -254,7 +254,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, t
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏Boss立绘，全身，完整身体，巨大体型，西方龙外形，蓝色鳞片，冰霜翅膀，锋利龙爪，冰晶环绕，Boss光环，游戏卡牌风格，干净背景
+Q版卡通风格，游戏Boss立绘，全身，完整身体，巨大体型，西方龙外形，蓝色鳞片，冰霜翅膀，锋利龙爪，冰晶环绕，Boss光环，干净背景
 ```
 
 **English Prompt:**
@@ -271,7 +271,7 @@ Q-version cartoon style, game boss portrait, full body, complete character, mass
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，精锐战士，手持长枪和盾牌，黑红色重甲，破甲纹路，突击姿态，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，精锐战士，手持长枪和盾牌，黑红色重甲，破甲纹路，突击姿态，干净背景
 ```
 
 **English Prompt:**
@@ -286,7 +286,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, e
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，手持连发弩弓，深绿色战甲，箭矢环绕，瞄准姿态，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，手持连发弩弓，深绿色战甲，箭矢环绕，瞄准姿态，干净背景
 ```
 
 **English Prompt:**
@@ -301,7 +301,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, h
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，手持符咒，紫黑色道袍，诅咒符文飘浮，施法姿态，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，手持符咒，紫黑色道袍，诅咒符文飘浮，施法姿态，干净背景
 ```
 
 **English Prompt:**
@@ -316,7 +316,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, h
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏Boss立绘，全身，完整身体，巨大体型，暗影身躯，手持双刃镰刀，紫黑色斗篷，虚空裂缝环绕，Boss光环，游戏卡牌风格，干净背景
+Q版卡通风格，游戏Boss立绘，全身，完整身体，巨大体型，暗影身躯，手持双刃镰刀，紫黑色斗篷，虚空裂缝环绕，Boss光环，干净背景
 ```
 
 **English Prompt:**
@@ -333,7 +333,7 @@ Q-version cartoon style, game boss portrait, full body, complete character, mass
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，手持长剑，紫黑色魔化铠甲，红色眼睛发光，暗黑气息环绕，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，手持长剑，紫黑色魔化铠甲，红色眼睛发光，暗黑气息环绕，，干净背景
 ```
 
 **English Prompt:**
@@ -348,7 +348,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, h
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，骷髅外形，手持骨弓，破旧斗篷，绿色灵魂火焰，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，骷髅外形，手持骨弓，破旧斗篷，绿色灵魂火焰，，干净背景
 ```
 
 **English Prompt:**
@@ -363,7 +363,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, s
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，精瘦体型，双手持匕首，黑色紧身衣，半透明身躯，暗影环绕，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，精瘦体型，双手持匕首，黑色紧身衣，半透明身躯，暗影环绕，，干净背景
 ```
 
 **English Prompt:**
@@ -378,7 +378,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, l
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏怪物立绘，全身，完整身体，魁梧体型，手持巨型塔盾和战锤，银灰色重甲，坚固姿态，游戏卡牌风格，干净背景
+Q版卡通风格，游戏怪物立绘，全身，完整身体，魁梧体型，手持巨型塔盾和战锤，银灰色重甲，坚固姿态，，干净背景
 ```
 
 **English Prompt:**
@@ -393,7 +393,7 @@ Q-version cartoon style, game monster portrait, full body, complete character, b
 
 **中文Prompt：**
 ```
-Q版卡通风格，游戏终极Boss立绘，全身，完整身体，超巨大体型，多元素融合身躯，火焰冰霜雷电三种元素环绕，手持混沌巨剑，六只翅膀，毁灭光环，Boss光环，游戏卡牌风格，干净背景
+Q版卡通风格，游戏终极Boss立绘，全身，完整身体，超巨大体型，多元素融合身躯，火焰冰霜雷电三种元素环绕，手持混沌巨剑，六只翅膀，毁灭光环，Boss光环，，干净背景
 ```
 
 **English Prompt:**
