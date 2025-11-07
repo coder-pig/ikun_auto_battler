@@ -74,7 +74,9 @@ class Hero {
             ? GameConfig.getHeroTextureKeyByName(this.name)
             : 'hero_default';
         this.heroImage = this.scene.add.image(0, 0, texKey);
-        this.heroImage.setDisplaySize(45, 45); // 设置显示大小，稍小一点适配战斗场
+        // 使用可配置的头像显示尺寸，提高清晰度
+        const imgSize = (GameConfig.ui && GameConfig.ui.heroImageSize) ? GameConfig.ui.heroImageSize : 56;
+        this.heroImage.setDisplaySize(imgSize, imgSize);
         this.heroImage.setOrigin(0.5);
         
         // 血条背景

@@ -389,6 +389,94 @@ class BattleSystem {
                 }
             }
         });
+
+        // 邻居分离力：为靠得太近的单位施加轻微的推开矫正
+        this.applySeparation(deltaSeconds);
+    }
+
+    /**
+     * 为英雄与怪物应用邻居分离力，缓解重叠（软碰撞）
+     * @param {number} deltaSeconds - 时间增量（秒）
+     */
+    applySeparation(deltaSeconds) {
+        if (!GameConfig.crowd || !GameConfig.crowd.separationEnabled) return;
+        const radius = GameConfig.crowd.separationRadius || 28;
+        const strength = GameConfig.crowd.separationStrength || 80; // 像素/秒
+        const cellSize = GameConfig.crowd.spatialHashCellSize || 48;
+        const maxSpeed = GameConfig.crowd.maxSeparationSpeed || 140; // 像素/秒
+
+        // 收集在场且存活的单位
+        const units = [];
+        this.scene.battleHeroes.forEach(h => { if (h && h.isAlive && h.container) units.push(h); });
+        this.scene.monsters.forEach(m => { if (m && m.isAlive && m.container) units.push(m); });
+        if (units.length <= 1) return;
+
+        // 空间哈希表：减少近邻查询
+        const grid = new Map();
+        const keyOf = (x, y) => `${Math.floor(x / cellSize)},${Math.floor(y / cellSize)}`;
+        for (const u of units) {
+            const k = keyOf(u.container.x, u.container.y);
+            if (!grid.has(k)) grid.set(k, []);
+            grid.get(k).push(u);
+        }
+
+        const bounds = this.scene.battleBounds;
+        const margin = 30; // 与边界的安全间距
+        const maxStep = maxSpeed * deltaSeconds;
+        const scale = strength * deltaSeconds;
+
+        for (const me of units) {
+            const cx = Math.floor(me.container.x / cellSize);
+            const cy = Math.floor(me.container.y / cellSize);
+            let steerX = 0;
+            let steerY = 0;
+            let count = 0;
+
+            // 只检查自身栅格与周围8个栅格
+            for (let ox = -1; ox <= 1; ox++) {
+                for (let oy = -1; oy <= 1; oy++) {
+                    const k = `${cx + ox},${cy + oy}`;
+                    const bucket = grid.get(k);
+                    if (!bucket) continue;
+                    for (const nb of bucket) {
+                        if (nb === me) continue;
+                        const dx = me.container.x - nb.container.x;
+                        const dy = me.container.y - nb.container.y;
+                        const d2 = dx * dx + dy * dy;
+                        if (d2 <= 0) continue;
+                        if (d2 < radius * radius) {
+                            const d = Math.sqrt(d2);
+                            const w = (radius - d) / radius; // 越近权重越大
+                            // 远离邻居的单位向量（推开）
+                            steerX += (dx / d) * w;
+                            steerY += (dy / d) * w;
+                            count++;
+                        }
+                    }
+                }
+            }
+
+            if (count > 0) {
+                // 归一化并按强度与帧时间缩放
+                const len = Math.hypot(steerX, steerY);
+                if (len > 0.0001) {
+                    let stepX = (steerX / len) * scale;
+                    let stepY = (steerY / len) * scale;
+                    // 限制单帧最大位移，避免抖动
+                    const stepLen = Math.hypot(stepX, stepY);
+                    if (stepLen > maxStep) {
+                        const r = maxStep / stepLen;
+                        stepX *= r;
+                        stepY *= r;
+                    }
+
+                    // 应用并约束在战斗区域内
+                    const nx = Phaser.Math.Clamp(me.container.x + stepX, bounds.left + margin, bounds.right - margin);
+                    const ny = Phaser.Math.Clamp(me.container.y + stepY, bounds.top + margin, bounds.bottom - margin);
+                    me.setPosition(nx, ny);
+                }
+            }
+        }
     }
     
     /**

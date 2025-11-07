@@ -244,6 +244,31 @@ const GameConfig = {
         chaseRange: 500, // 追击范围
         attackRange: 60 // 攻击范围
     },
+
+    // 渲染配置与人群行为（避免单位遮挡与重叠）
+    rendering: {
+        depthSortByY: true // 按 y 值排序渲染层级
+    },
+
+    // UI 配置（头像尺寸与战斗区缩放）
+    ui: {
+        // 战斗与备战共用的英雄头像显示边长（像素）
+        heroImageSize: 56,
+        // 战斗区整体缩放（使单位更大更清晰）
+        battleHeroScale: 1.25,
+        // 拖拽命中区域与光晕尺寸（已有代码会使用，保留默认值）
+        dragHitSize: 110,
+        dragHaloRadius: 110
+    },
+
+    // 简易人群学：邻居分离力（软碰撞）
+    crowd: {
+        separationEnabled: true,      // 启用邻居分离力
+        separationRadius: 28,         // 期望最小间距（像素）
+        separationStrength: 80,       // 分离力强度（像素/秒）
+        spatialHashCellSize: 48,      // 空间网格单元尺寸（像素）
+        maxSeparationSpeed: 140       // 分离矫正的最大速度限制（像素/秒）
+    },
     
     // 颜色配置
     colors: {

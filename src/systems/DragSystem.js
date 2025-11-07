@@ -218,11 +218,15 @@ class DragSystem {
             this.isDragging = false;
             hero.container.setDepth(0);
 
-            // 恢复缩放并移除光晕
+            // 恢复/设置缩放并移除光晕（战斗区内保持放大）
+            const b = this.scene.battleBounds;
+            const isWithinBattle = (h) => h && h.container && h.container.x >= b.left && h.container.x <= b.right && h.container.y >= b.top && h.container.y <= b.bottom;
+            const battleScale = (GameConfig.ui && GameConfig.ui.battleHeroScale) ? GameConfig.ui.battleHeroScale : 1.25;
+            const targetScale = isWithinBattle(hero) ? battleScale : 1;
             this.scene.tweens.add({
                 targets: hero.container,
-                scaleX: 1,
-                scaleY: 1,
+                scaleX: targetScale,
+                scaleY: targetScale,
                 duration: 120,
                 ease: 'Quad.Out'
             });
@@ -311,6 +315,8 @@ class DragSystem {
         if (typeof hero.setCardBackgroundVisible === 'function') {
             hero.setCardBackgroundVisible(true);
         }
+        // 备战区恢复正常缩放
+        hero.container.setScale(1);
         
         // 从战斗区数组移除，确保计数更新
         const battleIdx = this.scene.battleHeroes.indexOf(hero);
@@ -388,6 +394,9 @@ class DragSystem {
         if (typeof hero.setCardBackgroundVisible === 'function') {
             hero.setCardBackgroundVisible(false);
         }
+        // 战斗区放大显示
+        const battleScale = (GameConfig.ui && GameConfig.ui.battleHeroScale) ? GameConfig.ui.battleHeroScale : 1.25;
+        hero.container.setScale(battleScale);
 
         // 更新数组归属：从备战区移除，加入战斗区
         const idx = this.scene.prepHeroes.indexOf(hero);

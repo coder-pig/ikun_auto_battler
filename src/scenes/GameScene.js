@@ -237,6 +237,29 @@ class GameScene extends Phaser.Scene {
             this.battleSystem.update(time, delta);
             this.skillSystem.update(time);
         }
+
+        // 按 y 值排序渲染层级，避免视觉重叠遮挡不自然
+        if (GameConfig.rendering && GameConfig.rendering.depthSortByY) {
+            this.updateDepthSort();
+        }
+    }
+
+    /**
+     * 按 y 值更新单位容器的渲染深度（下方单位显示在上）
+     */
+    updateDepthSort() {
+        const heroes = [...this.prepHeroes, ...this.battleHeroes];
+        const uniqueHeroes = Array.from(new Set(heroes));
+        uniqueHeroes.forEach(h => {
+            if (h && h.container) {
+                h.container.setDepth(Math.floor(h.container.y));
+            }
+        });
+        this.monsters.forEach(m => {
+            if (m && m.container) {
+                m.container.setDepth(Math.floor(m.container.y));
+            }
+        });
     }
     
     /**
