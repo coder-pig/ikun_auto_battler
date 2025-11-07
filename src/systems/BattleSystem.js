@@ -529,9 +529,17 @@ class BattleSystem {
             });
             this.scene.monsters = [];
             
-            // 检查是否是Boss关卡，显示神器选择
+            // 最终关判定：第30关胜利后直接结算游戏胜利
             const round = this.scene.gameState.round;
-            if ([5, 10, 15, 20, 25, 30].includes(round)) {
+            if (round >= 30) {
+                this.scene.time.delayedCall(2000, () => {
+                    this.scene.gameOver(true);
+                });
+                return;
+            }
+            
+            // 检查是否是Boss关卡（非最终关），显示神器选择
+            if ([5, 10, 15, 20, 25].includes(round)) {
                 this.scene.time.delayedCall(2000, () => {
                     this.scene.artifactSystem.showArtifactSelection(() => {
                         // 选择完神器后开始新回合

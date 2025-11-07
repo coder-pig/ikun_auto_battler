@@ -30,14 +30,14 @@ class ShopSystem {
     createShopUI() {
         const { startX, startY, cardWidth, cardHeight, gap, slots } = this.config;
         
-        // 商店背景
+        // 商店背景（使用半透明深棕色，融入背景）
         this.shopBg = this.scene.add.rectangle(
             640,
             startY + cardHeight / 2,
             1200,
             cardHeight + 40,
             GameConfig.colors.shopBg,
-            0.9
+            0.85 // 降低透明度，让背景图更透
         );
         
         // 按草图，不再显示“英雄池”标题
@@ -49,16 +49,16 @@ class ShopSystem {
             const x = startX + i * (cardWidth + gap);
             const y = startY;
             
-            // 卡片槽位背景
+            // 卡片槽位背景（使用棕色调）
             const slotBg = this.scene.add.rectangle(
                 x + cardWidth / 2,
                 y + cardHeight / 2,
                 cardWidth,
                 cardHeight,
-                0x2c3e50,
-                0.8
+                0x4a4035, // 深棕色
+                0.75 // 更透明
             );
-            slotBg.setStrokeStyle(2, 0x7f8c8d);
+            slotBg.setStrokeStyle(2, GameConfig.colors.border, 0.6); // 使用配置的边框颜色
         }
     }
     

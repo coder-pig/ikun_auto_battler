@@ -31,17 +31,17 @@ class GridCell {
      * 创建格子的显示对象
      */
     createDisplay() {
-        // 格子背景
-        const color = this.type === 'battle' ? 0x34495e : 0x2c3e50;
+        // 格子背景（备战区使用棕色调，与背景协调）
+        const color = this.type === 'battle' ? 0x34495e : GameConfig.colors.prepArea;
         this.bg = this.scene.add.rectangle(
             this.x,
             this.y,
             this.size,
             this.size,
             color,
-            0.8
+            0.7 // 降低透明度，让背景图更透
         );
-        this.bg.setStrokeStyle(2, 0x7f8c8d);
+        this.bg.setStrokeStyle(2, GameConfig.colors.border, 0.5); // 使用配置的边框颜色，更淡
         // 维持默认层级（0），可见性正常；英雄容器自身在更高层，拖拽不受影响
         this.bg.setDepth(0);
         

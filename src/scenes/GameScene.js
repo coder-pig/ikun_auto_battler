@@ -14,6 +14,9 @@ class GameScene extends Phaser.Scene {
      * 预加载游戏资源
      */
     preload() {
+        // 加载游戏背景图
+        this.load.image('game_bg', 'assets/images/backgrounds/game_bg.png');
+        
         // 加载默认英雄图片
         this.load.image('hero_default', 'assets/images/heroes/hero_default.png');
 
@@ -87,10 +90,16 @@ class GameScene extends Phaser.Scene {
      * 创建背景
      */
     createBackground() {
-        // 渐变背景效果
-        const bg = this.add.graphics();
-        bg.fillGradientStyle(0x2c3e50, 0x2c3e50, 0x34495e, 0x34495e, 1);
-        bg.fillRect(0, 0, GameConfig.width, GameConfig.height);
+        // 使用背景图片（1920x720px，会自动缩放到1280x720px）
+        const bg = this.add.image(GameConfig.width / 2, GameConfig.height / 2, 'game_bg');
+        
+        // 设置背景图缩放以适应画布
+        const scaleX = GameConfig.width / bg.width;
+        const scaleY = GameConfig.height / bg.height;
+        bg.setScale(Math.max(scaleX, scaleY)); // 使用较大的缩放比例以覆盖整个画布
+        
+        // 设置深度为最底层
+        bg.setDepth(-100);
     }
     
     /**
@@ -102,23 +111,22 @@ class GameScene extends Phaser.Scene {
         // 水平居中，纵向使用原始配置
         const centeredX = (GameConfig.width - battleConfig.width) / 2;
         
-        // 创建战斗区背景（大区域）
+        // 创建战斗区背景（透明区域，仅用于交互）
         this.battleArea = this.add.rectangle(
             centeredX + battleConfig.width / 2,
             battleConfig.y + battleConfig.height / 2,
             battleConfig.width,
             battleConfig.height,
-            0x34495e,
-            0.5
+            0x000000,
+            0 // 完全透明，不遮挡背景图
         );
-        this.battleArea.setStrokeStyle(3, 0x7f8c8d);
         this.battleArea.setDepth(-1); // 放在最底层
         // 允许战斗区作为拖拽放置目标
         this.battleArea.setInteractive();
         this.battleArea.input.dropZone = true;
         this.battleArea.isBattleArea = true;
         
-        // 战斗区高亮边框（仅描边，无填充）
+        // 战斗区边框（更柔和的颜色，融入背景）
         const framePad = 6;
         this.battleAreaFrame = this.add.rectangle(
             centeredX + battleConfig.width / 2,
@@ -126,10 +134,10 @@ class GameScene extends Phaser.Scene {
             battleConfig.width + framePad * 2,
             battleConfig.height + framePad * 2
         );
-        this.battleAreaFrame.setStrokeStyle(4, 0xf1c40f);
+        // 使用棕色边框，与石板背景更协调
+        this.battleAreaFrame.setStrokeStyle(3, 0x8B7355, 0.7);
         this.battleAreaFrame.setFillStyle(0x000000, 0);
-        // 固定透明度，不做呼吸动画，避免“弹弹”效果干扰交互
-        this.battleAreaFrame.setAlpha(0.6);
+        this.battleAreaFrame.setDepth(-1);
         
         // 保存战斗区边界信息
         this.battleBounds = {
@@ -237,6 +245,11 @@ class GameScene extends Phaser.Scene {
      * 位于备战格子的英雄留在备战区，仅重置战斗态并结算收入。
      */
     startNewRound() {
+        // 终局保护：到达或超过第30关后不再进入新回合，直接判定胜利
+        if (this.gameState.round >= 30 && !this.gameState.isGameOver) {
+            this.gameOver(true);
+            return;
+        }
         this.gameState.round++;
         this.gameState.phase = 'prep';
         

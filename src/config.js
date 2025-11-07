@@ -249,14 +249,14 @@ const GameConfig = {
     colors: {
         background: 0x2c3e50,
         battleArea: 0x34495e,
-        prepArea: 0x2c3e50,
-        shopBg: 0x1a252f,
+        prepArea: 0x4a4035, // 深棕色，与石板背景协调
+        shopBg: 0x3d3529, // 温暖的深棕色
         uiText: 0xffffff,
         gold: 0xffd700,
         exp: 0x3498db,
         health: 0xe74c3c,
-        border: 0x7f8c8d,
-        cellEmpty: 0x7f8c8d,
+        border: 0x8B7355, // 浅棕色边框
+        cellEmpty: 0x5a4d3f, // 棕灰色
         cellOccupied: 0x27ae60
     },
 
