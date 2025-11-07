@@ -49,6 +49,10 @@
                 'src/main.js'
             ];
 
+            /**
+             * 加载脚本（插入 <script> 标签）
+             * 中文注释：用于动态按需加载 JS 文件
+             */
             function loadScript(src) {
                 return new Promise((resolve, reject) => {
                     const s = document.createElement('script');
@@ -59,13 +63,45 @@
                 });
             }
 
+            /**
+             * 静默探测本地文件是否存在（避免 404 控制台噪音）
+             * 中文注释：使用 HEAD 请求快速检测资源可用性
+             */
+            function headExists(url, timeoutMs = 1000) {
+                return new Promise((resolve) => {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => {
+                        controller.abort();
+                        resolve(false);
+                    }, timeoutMs);
+                    fetch(url, { method: 'HEAD', signal: controller.signal })
+                        .then(r => {
+                            clearTimeout(timer);
+                            resolve(r.ok);
+                        })
+                        .catch(() => {
+                            clearTimeout(timer);
+                            resolve(false);
+                        });
+                });
+            }
+
+            /**
+             * 逐个来源加载 Phaser，优先本地，其次 CDN；
+             * 中文注释：本地来源先做 HEAD 探测，存在才插入脚本，避免 404 报错
+             */
             async function loadPhaserWithFallback() {
                 for (const src of phaserSources) {
+                    const isRemote = /^https?:/i.test(src);
                     try {
+                        if (!isRemote) {
+                            const ok = await headExists(src);
+                            if (!ok) continue; // 本地不存在，跳过且不触发 404
+                        }
                         await loadScript(src);
                         if (window.Phaser) return src;
-                    } catch (e) {
-                        // ignore and try next
+                    } catch (_) {
+                        // 忽略错误，继续尝试下一个来源
                     }
                 }
                 throw new Error('Phaser 加载失败（node_modules / libs / CDN 都不可用）');
