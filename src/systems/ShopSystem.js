@@ -336,6 +336,11 @@ class ShopSystem {
         const hero = new Hero(this.scene, heroData, x, y);
         emptyCell.occupy(hero);
         this.scene.prepHeroes.push(hero);
+
+        // 处于准备阶段时，为新英雄开启待机缩放动画
+        if (this.scene.gameState.phase === 'prep' && typeof this.scene.startPrepIdleForHero === 'function') {
+            this.scene.startPrepIdleForHero(hero);
+        }
         
         // 移除卡片（已购买）
         this.scene.tweens.add({

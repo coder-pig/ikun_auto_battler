@@ -241,6 +241,8 @@ class Hero {
                 target.takeDamage(this.attack);
                 // 攻击动画
                 this.playAttackAnimation();
+                // 近战视觉效果
+                this.playMeleeEffect(target);
             }
             
             this.lastAttackTime = currentTime;
@@ -290,12 +292,119 @@ class Hero {
             x: target.container.x,
             y: target.container.y,
             duration: duration,
+            onUpdate: (tween, targetObj) => {
+                // 尾迹：投射物移动时留下短暂发光点
+                const tx = targetObj.x;
+                const ty = targetObj.y;
+                this.spawnProjectileTrailDot(tx, ty, projColor);
+            },
             onComplete: () => {
                 if (target.isAlive) {
                     target.takeDamage(this.attack);
                 }
+                // 命中闪光
+                this.playImpactFlash(target, projColor);
                 projectile.destroy();
             }
+        });
+    }
+
+    /**
+     * 生成远程弹道尾迹点
+     * @param {number} x - X 坐标
+     * @param {number} y - Y 坐标
+     * @param {number} color - 颜色
+     */
+    spawnProjectileTrailDot(x, y, color) {
+        const dot = this.scene.add.circle(x, y, 3, color, 0.9);
+        dot.setBlendMode(Phaser.BlendModes.ADD);
+        dot.setDepth(999);
+        this.scene.tweens.add({
+            targets: dot,
+            alpha: 0,
+            scaleX: 1.8,
+            scaleY: 1.8,
+            duration: 180,
+            onComplete: () => dot.destroy()
+        });
+    }
+
+    /**
+     * 远程命中闪光效果
+     * @param {Object} target - 目标单位
+     * @param {number} color - 颜色
+     */
+    playImpactFlash(target, color) {
+        const ring = this.scene.add.circle(target.container.x, target.container.y, 6, color, 0.15);
+        ring.setStrokeStyle(3, color, 1);
+        ring.setBlendMode(Phaser.BlendModes.ADD);
+        ring.setDepth(1001);
+        this.scene.tweens.add({
+            targets: ring,
+            radius: 22,
+            alpha: 0,
+            duration: 160,
+            onComplete: () => ring.destroy()
+        });
+    }
+
+    /**
+     * 播放近战攻击视觉效果（斩击光带 + 击中火花 + 震屏与轻击退）
+     * @param {Object} target - 目标单位
+     */
+    playMeleeEffect(target) {
+        if (!target || !target.container) return;
+        
+        // 颜色根据职业大类简单映射
+        const meleeColor = (this.class === 'warrior' || this.class === 'tank') ? 0xffcc33 : 0xff6666;
+        
+        // 斩击光带（细长矩形，沿攻击方向旋转）
+        const angle = Math.atan2(target.container.y - this.container.y, target.container.x - this.container.x);
+        const dist = Math.max(24, Math.min(80, Phaser.Math.Distance.Between(this.container.x, this.container.y, target.container.x, target.container.y)));
+        const midX = (this.container.x + target.container.x) / 2;
+        const midY = (this.container.y + target.container.y) / 2;
+        const slash = this.scene.add.rectangle(midX, midY, dist, 8, meleeColor, 0.9);
+        slash.setRotation(angle);
+        slash.setBlendMode(Phaser.BlendModes.ADD);
+        slash.setDepth(1000);
+        this.scene.tweens.add({
+            targets: slash,
+            alpha: 0,
+            scaleY: 0.2,
+            duration: 120,
+            onComplete: () => slash.destroy()
+        });
+        
+        // 击中火花
+        const spark = this.scene.add.circle(target.container.x, target.container.y, 5, meleeColor, 1);
+        spark.setStrokeStyle(2, 0x000000, 0.8);
+        spark.setBlendMode(Phaser.BlendModes.ADD);
+        spark.setDepth(1001);
+        this.scene.tweens.add({
+            targets: spark,
+            alpha: 0,
+            scaleX: 1.6,
+            scaleY: 1.6,
+            duration: 160,
+            onComplete: () => spark.destroy()
+        });
+        
+        // 轻微震屏
+        if (this.scene.cameras && this.scene.cameras.main) {
+            this.scene.cameras.main.shake(80, 0.002);
+        }
+        
+        // 轻击退（沿攻击方向位移后回弹）
+        const knockbackDist = 10;
+        const kbX = target.container.x + Math.cos(angle) * knockbackDist;
+        const kbY = target.container.y + Math.sin(angle) * knockbackDist;
+        this.scene.tweens.add({
+            targets: target.container,
+            x: kbX,
+            y: kbY,
+            duration: 80,
+            yoyo: true,
+            ease: 'Quad.easeOut'
         });
     }
     

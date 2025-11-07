@@ -339,6 +339,11 @@ class DragSystem {
         if (this.scene.mergeSystem) {
             this.scene.mergeSystem.checkAndMerge();
         }
+
+        // 备战阶段：为放入格子的英雄开启待机缩放动画
+        if (this.scene.gameState.phase === 'prep' && typeof this.scene.startPrepIdleForHero === 'function') {
+            this.scene.startPrepIdleForHero(hero);
+        }
     }
 
     /**
@@ -416,6 +421,11 @@ class DragSystem {
 		if (this.scene.mergeSystem) {
 			this.scene.mergeSystem.checkAndMerge();
 		}
+
+        // 若仍处于准备阶段，为战斗区中的英雄也添加待机缩放动画
+        if (this.scene.gameState.phase === 'prep' && typeof this.scene.startPrepIdleForHero === 'function') {
+            this.scene.startPrepIdleForHero(hero);
+        }
     }
     
     /**

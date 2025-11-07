@@ -104,6 +104,9 @@ class GameScene extends Phaser.Scene {
 
         // 显示怪物生成位置预览（准备阶段）
         this.showMonsterPreview();
+
+        // 备战期待机动画（英雄与怪物预览）
+        this.startPrepIdleAnimations();
     }
     
     /**
@@ -226,6 +229,10 @@ class GameScene extends Phaser.Scene {
                 img.setDisplaySize(60, 60);
                 img.setDepth(10);
                 this.monsterPreviewMarkers.push(img);
+                // 预览标记加入待机动画
+                if (typeof this.startPrepIdleForMarker === 'function') {
+                    this.startPrepIdleForMarker(img);
+                }
             }
             return;
         }
@@ -252,6 +259,10 @@ class GameScene extends Phaser.Scene {
                 img.setDisplaySize(60, 60);
                 img.setDepth(10);
                 this.monsterPreviewMarkers.push(img);
+                // 预览标记加入待机动画
+                if (typeof this.startPrepIdleForMarker === 'function') {
+                    this.startPrepIdleForMarker(img);
+                }
             }
         }
     }
@@ -261,6 +272,18 @@ class GameScene extends Phaser.Scene {
      */
     clearMonsterPreview() {
         if (!this.monsterPreviewMarkers) return;
+        // 停止预览标记动画并还原缩放
+        if (this._prepPreviewTargets && this.tweens) {
+            this._prepPreviewTargets.forEach(target => {
+                this.tweens.killTweensOf(target);
+                if (typeof target._prepBaseScaleX === 'number' && typeof target._prepBaseScaleY === 'number') {
+                    target.setScale(target._prepBaseScaleX, target._prepBaseScaleY);
+                } else {
+                    target.setScale(1);
+                }
+            });
+            this._prepPreviewTargets.clear();
+        }
         this.monsterPreviewMarkers.forEach(m => m.destroy && m.destroy());
         this.monsterPreviewMarkers = [];
     }
@@ -337,6 +360,9 @@ class GameScene extends Phaser.Scene {
 
         // 新回合的怪物位置预览
         this.showMonsterPreview();
+
+        // 备战期待机动画（英雄与怪物预览）
+        this.startPrepIdleAnimations();
     }
     
     /**
@@ -478,4 +504,102 @@ class GameScene extends Phaser.Scene {
         });
     }
 }
+
+/**
+ * 开启备战期待机动画（英雄与怪物预览）
+ * 说明：对当前场上所有英雄容器与预览标记添加轻微脉冲缩放（上下变大变小）。
+ */
+GameScene.prototype.startPrepIdleAnimations = function () {
+    if (this.gameState.phase !== 'prep') return;
+    if (!this._prepHeroTargets) this._prepHeroTargets = new Set();
+    if (!this._prepPreviewTargets) this._prepPreviewTargets = new Set();
+
+    // 英雄（备战区与战斗区中处于准备阶段的单位都做待机动画）
+    const allHeroes = Array.from(new Set([...(this.prepHeroes || []), ...(this.battleHeroes || [])]));
+    allHeroes.forEach(h => this.startPrepIdleForHero && this.startPrepIdleForHero(h));
+
+    // 已创建的怪物预览标记
+    (this.monsterPreviewMarkers || []).forEach(img => this.startPrepIdleForMarker && this.startPrepIdleForMarker(img));
+};
+
+/**
+ * 为单个英雄开启备战期待机动画
+ * @param {Hero} hero - 英雄实例
+ */
+GameScene.prototype.startPrepIdleForHero = function (hero) {
+    if (!hero || !hero.container || this.gameState.phase !== 'prep') return;
+    if (!this._prepHeroTargets) this._prepHeroTargets = new Set();
+    const target = hero.container;
+    if (this._prepHeroTargets.has(target)) return; // 避免重复添加
+
+    // 记录基础缩放，围绕基础缩放做脉冲
+    target._prepBaseScaleX = target.scaleX;
+    target._prepBaseScaleY = target.scaleY;
+    const toScaleX = target._prepBaseScaleX * 1.06;
+    const toScaleY = target._prepBaseScaleY * 1.06;
+    const delay = Phaser.Math.Between(0, 200);
+    this.tweens.add({
+        targets: target,
+        scaleX: toScaleX,
+        scaleY: toScaleY,
+        duration: 800,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut',
+        delay
+    });
+    this._prepHeroTargets.add(target);
+};
+
+/**
+ * 为单个怪物预览标记开启备战期待机动画
+ * @param {Phaser.GameObjects.Image} img - 预览图像
+ */
+GameScene.prototype.startPrepIdleForMarker = function (img) {
+    if (!img || this.gameState.phase !== 'prep') return;
+    if (!this._prepPreviewTargets) this._prepPreviewTargets = new Set();
+    if (this._prepPreviewTargets.has(img)) return;
+    img._prepBaseScaleX = img.scaleX;
+    img._prepBaseScaleY = img.scaleY;
+    const toScaleX = img._prepBaseScaleX * 1.06;
+    const toScaleY = img._prepBaseScaleY * 1.06;
+    const delay = Phaser.Math.Between(0, 200);
+    this.tweens.add({
+        targets: img,
+        scaleX: toScaleX,
+        scaleY: toScaleY,
+        duration: 800,
+        yoyo: true,
+        repeat: -1,
+        ease: 'Sine.easeInOut',
+        delay
+    });
+    this._prepPreviewTargets.add(img);
+};
+
+/**
+ * 停止备战期待机动画并还原缩放
+ */
+GameScene.prototype.stopPrepIdleAnimations = function () {
+    if (this.tweens) {
+        if (this._prepHeroTargets) {
+            this._prepHeroTargets.forEach(target => {
+                this.tweens.killTweensOf(target);
+                if (typeof target._prepBaseScaleX === 'number' && typeof target._prepBaseScaleY === 'number') {
+                    target.setScale(target._prepBaseScaleX, target._prepBaseScaleY);
+                }
+            });
+            this._prepHeroTargets.clear();
+        }
+        if (this._prepPreviewTargets) {
+            this._prepPreviewTargets.forEach(img => {
+                this.tweens.killTweensOf(img);
+                if (typeof img._prepBaseScaleX === 'number' && typeof img._prepBaseScaleY === 'number') {
+                    img.setScale(img._prepBaseScaleX, img._prepBaseScaleY);
+                }
+            });
+            this._prepPreviewTargets.clear();
+        }
+    }
+};
 

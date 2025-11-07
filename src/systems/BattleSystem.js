@@ -28,6 +28,11 @@ class BattleSystem {
         // 切换到战斗阶段
         this.scene.gameState.phase = 'battle';
         this.battleInProgress = true;
+
+        // 停止备战期待机动画（英雄与怪物预览）
+        if (typeof this.scene.stopPrepIdleAnimations === 'function') {
+            this.scene.stopPrepIdleAnimations();
+        }
         
         // 显示战斗阶段
         this.scene.uiSystem.showPhase('battle');
