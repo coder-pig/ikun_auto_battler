@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
     <title>自走棋小游戏</title>
     <link rel="icon" href="data:,">
     <style>
@@ -21,10 +21,51 @@
             border-radius: 10px;
             overflow: hidden;
         }
+        /* 横屏提示覆盖层 */
+        #orientation-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #0e0e10;
+            color: #fff;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            z-index: 10000;
+        }
+        #orientation-overlay.show { display: flex; }
+        #orientation-overlay .box {
+            max-width: 520px;
+            line-height: 1.6;
+        }
+        #orientation-overlay h2 { margin: 0 0 8px; font-size: 20px; }
+        #orientation-overlay p { margin: 0 0 16px; opacity: .9; }
+        #orientation-overlay button {
+            background: #22c55e;
+            color: #0b0b0c;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
     <div id="game-container"></div>
+    <!-- 横屏提示覆盖层（移动端竖屏时显示） -->
+    <div id="orientation-overlay" role="dialog" aria-live="polite" aria-label="横屏提示">
+        <div class="box">
+            <h2>请旋转手机至横屏以获得最佳体验</h2>
+            <p>某些浏览器需要点击授权才能切换横屏。（iOS Safari 无法强制横屏）</p>
+            <button id="btn-request-landscape">点我尝试横屏</button>
+        </div>
+    </div>
     <script>
         (function () {
             // 动态顺序加载脚本，确保 Phaser 先加载成功
@@ -130,6 +171,90 @@
                 }
             })();
         })();
+    </script>
+    <script>
+        // 中文注释：尝试进入全屏（部分浏览器要求全屏后才允许方向锁定）
+        async function requestFullscreenIfPossible() {
+            const el = document.documentElement;
+            const anyEl = /** @type {any} */ (el);
+            try {
+                if (el.requestFullscreen) {
+                    await el.requestFullscreen();
+                } else if (anyEl.webkitRequestFullscreen) {
+                    await anyEl.webkitRequestFullscreen();
+                }
+            } catch (_) {
+                // 全屏失败可忽略，继续尝试方向锁定
+            }
+        }
+
+        // 中文注释：尝试锁定为横屏；需在用户手势回调中调用才会成功
+        async function tryLockLandscape() {
+            // iOS Safari 不支持 Screen Orientation API，直接返回 false
+            const isIOS = /iP(hone|od|ad)/.test(navigator.platform) ||
+                (navigator.userAgent.includes('Mac') && 'ontouchend' in document);
+            if (isIOS) return false;
+
+            try {
+                await requestFullscreenIfPossible();
+                if (screen.orientation && screen.orientation.lock) {
+                    await screen.orientation.lock('landscape');
+                    return true;
+                }
+            } catch (_) {
+                return false;
+            }
+            return false;
+        }
+
+        // 中文注释：根据当前方向与锁定结果，控制覆盖层显隐
+        function updateOrientationOverlay() {
+            const overlay = document.getElementById('orientation-overlay');
+            if (!overlay) return;
+            const inPortrait = window.matchMedia('(orientation: portrait)').matches;
+            overlay.classList.toggle('show', inPortrait);
+        }
+
+        // 中文注释：绑定用户手势以触发横屏锁定
+        function bindGestureLockOnce() {
+            const handler = async () => {
+                const ok = await tryLockLandscape();
+                if (ok) {
+                    // 锁定成功则隐藏覆盖层
+                    const overlay = document.getElementById('orientation-overlay');
+                    if (overlay) overlay.classList.remove('show');
+                }
+                window.removeEventListener('click', handler, { capture: true });
+                window.removeEventListener('touchend', handler, { capture: true });
+            };
+            window.addEventListener('click', handler, { capture: true, once: true });
+            window.addEventListener('touchend', handler, { capture: true, once: true });
+        }
+
+        // 中文注释：初始化方向控制逻辑
+        function initOrientationGuard() {
+            const btn = document.getElementById('btn-request-landscape');
+            if (btn) {
+                btn.addEventListener('click', async () => {
+                    const ok = await tryLockLandscape();
+                    if (ok) updateOrientationOverlay();
+                });
+            }
+            // 初次根据方向显示/隐藏
+            updateOrientationOverlay();
+            // 监听方向变化与窗口尺寸变化
+            window.addEventListener('orientationchange', updateOrientationOverlay);
+            window.addEventListener('resize', updateOrientationOverlay);
+            // 绑定一次性手势触发器
+            bindGestureLockOnce();
+        }
+
+        // 中文注释：等文档就绪后再初始化，以确保元素已渲染
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initOrientationGuard);
+        } else {
+            initOrientationGuard();
+        }
     </script>
 </body>
 </html>
